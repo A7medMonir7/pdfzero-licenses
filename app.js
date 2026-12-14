@@ -1,5 +1,5 @@
 ﻿// Prices in SAR. Change them here only.
-const PRICES = { monthly: 60, yearly: 600 };
+const PRICES = { monthly: 15, yearly: 160 };
 
 const T = {
   ar: {
@@ -56,10 +56,10 @@ const T = {
     screens_sub: 'لقطات حقيقية من الواجهة. اضغط على أي صورة للتكبير.',
     s_wall: 'أداة الحائط مع إعداداتها', s_dim: 'الأبعاد', s_layers: 'الطبقات والجروبات', s_grid: 'Grid Canvas', s_sheets: 'تبويب الشيتات', s_plot: 'الطباعة',
     pricing_eyebrow: 'الأسعار', pricing_title: 'اختار الاشتراك اللي يناسبك',
-    pricing_sub: 'بالريال السعودي. ابدأ بالتجربة المجانية، ولما تكون جاهز اشترك.',
-    billing_monthly: 'شهري', billing_yearly: 'سنوي', save_tag: 'وفّر شهرين',
-    currency: 'ريال', per_month: 'في الشهر', per_year: 'في السنة',
-    save_note: 'وفّر {x} ريال مقارنة بالشهري',
+    pricing_sub: 'بالدولار الأمريكي. ابدأ بالتجربة المجانية، ولما تكون جاهز اشترك.',
+    billing_monthly: 'شهري', billing_yearly: 'سنوي', save_tag: 'وفّر 20$',
+    currency: 'دولار', per_month: 'في الشهر', per_year: 'في السنة',
+    save_note: 'وفّر {x} دولار مقارنة بالشهري',
     plan_trial_t: 'تجربة', plan_trial_per: '7 أيام',
     plan_trial_1: 'كل المميزات', plan_trial_2: 'من غير بطاقة ولا مفتاح', plan_trial_3: 'بعدها يلزم اشتراك',
     plan_pro_t: 'الاشتراك الكامل', plan_best: 'الأكثر طلبًا',
@@ -78,7 +78,7 @@ const T = {
     contact_title: 'محتاج تتواصل معانا؟', contact_sub: 'للاشتراك أو الاستفسار أو طلب مفتاح التفعيل.',
     contact_email: 'ابعت إيميل', contact_faq: 'واتساب',
     footer_tag: 'برنامج رسم تنفيذي على ملفات PDF وDWG، للمهندسين والمكاتب الفنية.',
-    footer_note: 'الأسعار بالريال السعودي. الضرائب تظهر عند الدفع.',
+    footer_note: 'الأسعار بالدولار الأمريكي. الضرائب تظهر عند الدفع.',
   },
   en: {
     cta_trial: 'Try free for 7 days', cta_pricing: 'See pricing', cta_buy: 'Subscribe now',
@@ -134,10 +134,10 @@ const T = {
     screens_sub: 'Real screenshots from the interface. Click any image to enlarge.',
     s_wall: 'Wall tool with its settings', s_dim: 'Dimensions', s_layers: 'Layers & groups', s_grid: 'Grid Canvas', s_sheets: 'Sheets tab', s_plot: 'Plot dialog',
     pricing_eyebrow: 'Pricing', pricing_title: 'Choose the plan that fits you',
-    pricing_sub: 'In Saudi riyals. Start with the free trial, then subscribe when you are ready.',
-    billing_monthly: 'Monthly', billing_yearly: 'Yearly', save_tag: 'Save 2 months',
-    currency: 'SAR', per_month: 'per month', per_year: 'per year',
-    save_note: 'Save {x} SAR compared to monthly',
+    pricing_sub: 'In US dollars. Start with the free trial, then subscribe when you are ready.',
+    billing_monthly: 'Monthly', billing_yearly: 'Yearly', save_tag: 'Save $20',
+    currency: 'USD', per_month: 'per month', per_year: 'per year',
+    save_note: 'Save ${x} compared to monthly',
     plan_trial_t: 'Trial', plan_trial_per: '7 days',
     plan_trial_1: 'All features', plan_trial_2: 'No card or key needed', plan_trial_3: 'A subscription is needed afterwards',
     plan_pro_t: 'Full subscription', plan_best: 'Most popular',
@@ -156,7 +156,7 @@ const T = {
     contact_title: 'Get in touch', contact_sub: 'For subscribing, questions or requesting an activation key.',
     contact_email: 'Send an email', contact_faq: 'WhatsApp',
     footer_tag: 'Shop-drawing software for PDF and DWG files, for engineers and technical offices.',
-    footer_note: 'Prices in Saudi riyals. Taxes are shown at checkout.',
+    footer_note: 'Prices in US dollars. Taxes are shown at checkout.',
   },
 };
 
