@@ -1,15 +1,8 @@
-// Prices in SAR. Change them here only.
+﻿// Prices in SAR. Change them here only.
 const PRICES = { monthly: 60, yearly: 600 };
 
 const T = {
   ar: {
-    nav_features: 'المميزات', nav_workflow: 'طريقة الشغل', nav_screens: 'صور البرنامج', nav_pricing: 'الأسعار', nav_pay: 'الدفع', nav_faq: 'الأسئلة', nav_download: 'التحميل',
-    pay_eyebrow: 'الدفع', pay_title: 'ادفع بـSTC Pay وفعّل برنامجك',
-    pay_sub: 'الدفع اليدوي متاح دلوقتي: حوّل على رقم STC Pay وابعت الإيصال، وهنبعتلك مفتاح التفعيل.',
-    pay1_t: 'حوّل المبلغ', pay1_d: '60 ريال للشهري أو 600 ريال للسنوي، على رقم STC Pay اللي تحت.',
-    pay2_t: 'ابعت الإيصال', pay2_d: 'لقطة شاشة من التحويل، ومعاها الـDevice ID بتاع جهازك.',
-    pay3_t: 'استلم مفتاحك', pay3_d: 'هنرد عليك بالإيميل بمفتاح التفعيل المرتبط بجهازك.',
-    pay_number_label: 'رقم STC Pay', pay_cta: 'ابعت الإيصال بالإيميل',
     cta_trial: 'جرّب مجانًا 7 أيام', cta_pricing: 'شوف الأسعار', cta_buy: 'اشترك الآن',
     hero_pill: 'جديد: تحديث تلقائي + Grid Canvas + شيتات',
     hero_title: 'ارسم فوق الـPDF كأنه ملف CAD',
@@ -88,13 +81,6 @@ const T = {
     footer_note: 'الأسعار بالريال السعودي. الضرائب تظهر عند الدفع.',
   },
   en: {
-    nav_features: 'Features', nav_workflow: 'Workflow', nav_screens: 'Screenshots', nav_pricing: 'Pricing', nav_pay: 'Payment', nav_faq: 'FAQ', nav_download: 'Download',
-    pay_eyebrow: 'Payment', pay_title: 'Pay with STC Pay and activate',
-    pay_sub: 'Manual payment is available now: transfer to the STC Pay number below, send the receipt, and we will send your activation key.',
-    pay1_t: 'Transfer the amount', pay1_d: '60 SAR monthly or 600 SAR yearly, to the STC Pay number below.',
-    pay2_t: 'Send the receipt', pay2_d: 'A screenshot of the transfer, plus the Device ID of your computer.',
-    pay3_t: 'Receive your key', pay3_d: 'We reply by email with the activation key bound to your device.',
-    pay_number_label: 'STC Pay number', pay_cta: 'Send the receipt by email',
     cta_trial: 'Try free for 7 days', cta_pricing: 'See pricing', cta_buy: 'Subscribe now',
     hero_pill: 'New: auto-updates, Grid Canvas & sheets',
     hero_title: 'Draw on PDFs like a CAD file',

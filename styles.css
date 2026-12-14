@@ -1,4 +1,4 @@
-:root {
+﻿:root {
   --bg: #0f1013;
   --bg2: #15171c;
   --card: #1a1c22;
@@ -219,19 +219,6 @@ figcaption { color: var(--muted); font-size: 14px; margin-top: 12px; text-align:
 .cta-band p { color: var(--muted); margin: 0; }
 .cta-actions { display: flex; gap: 12px; flex-wrap: wrap; }
 
-/* Manual payment */
-.pay-number {
-  margin: 34px auto 0; max-width: 560px; text-align: center; background: var(--card);
-  border: 1px dashed rgba(229,83,75,0.5); border-radius: 16px; padding: 22px;
-  display: flex; flex-direction: column; gap: 6px;
-}
-.pay-number span { color: var(--muted); font-size: 14px; }
-.pay-number strong { font-size: 30px; letter-spacing: 2px; color: var(--accent2); font-family: Consolas, monospace; }
-
-.center-cta { justify-content: center; }
-.btn.whatsapp { background: linear-gradient(135deg, #25d366, #1eb858); color: #fff; }
-.btn.whatsapp:hover { transform: translateY(-2px); box-shadow: 0 14px 30px -10px rgba(37,211,102,0.5); }
-
 /* FAQ */
 details {
   background: var(--card); border: 1px solid var(--line); border-radius: 14px;
@@ -319,3 +306,4 @@ details p { color: var(--muted); margin: 14px 0 0; }
   .pro-row.flip .pro-text, .pro-row.flip .pro-icon-card { order: 0; }
   .videos { grid-template-columns: 1fr; }
 }
+
