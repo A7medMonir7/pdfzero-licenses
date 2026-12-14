@@ -228,6 +228,10 @@ figcaption { color: var(--muted); font-size: 14px; margin-top: 12px; text-align:
 .pay-number span { color: var(--muted); font-size: 14px; }
 .pay-number strong { font-size: 30px; letter-spacing: 2px; color: var(--accent2); font-family: Consolas, monospace; }
 
+.center-cta { justify-content: center; }
+.btn.whatsapp { background: linear-gradient(135deg, #25d366, #1eb858); color: #fff; }
+.btn.whatsapp:hover { transform: translateY(-2px); box-shadow: 0 14px 30px -10px rgba(37,211,102,0.5); }
+
 /* FAQ */
 details {
   background: var(--card); border: 1px solid var(--line); border-radius: 14px;
