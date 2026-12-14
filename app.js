@@ -1,4 +1,4 @@
-﻿// Prices in SAR. Change them here only.
+﻿// Prices in USD. Change them here only.
 const PRICES = { monthly: 15, yearly: 160 };
 
 const T = {
