@@ -1,0 +1,42 @@
+{
+  "out_dir": "out",
+  "final": "walkthrough.mp4",
+  "defaults": {
+    "negative": "blurry, distorted architecture, warped lines, people, text, watermark"
+  },
+  "shots": [
+    {
+      "name": "tower_exterior",
+      "type": "i2v",
+      "image": "images/01_tower.png",
+      "prompt": "Slow cinematic drone push-in toward a slim luxury residential tower at golden hour, golf course and city skyline behind, smooth stabilized motion"
+    },
+    {
+      "name": "fly_into_living",
+      "type": "kf2v",
+      "first": "images/01_tower.png",
+      "last": "images/02_living.png",
+      "prompt": "Camera flies toward the tower and glides through a floor-to-ceiling window into a luxury living room, one continuous smooth move"
+    },
+    {
+      "name": "living_to_kitchen",
+      "type": "kf2v",
+      "first": "images/02_living.png",
+      "last": "images/03_kitchen.png",
+      "prompt": "Smooth steadicam dolly from the sunken living lounge into the open kitchen with marble island, warm sunset light"
+    },
+    {
+      "name": "kitchen_to_master",
+      "type": "kf2v",
+      "first": "images/03_kitchen.png",
+      "last": "images/04_master.png",
+      "prompt": "Steadicam glides down a walnut-paneled corridor past a backlit onyx wall into the master bedroom facing the skyline"
+    },
+    {
+      "name": "balcony_view",
+      "type": "i2v",
+      "image": "images/05_view.png",
+      "prompt": "Slow push out onto the balcony revealing the golf course and skyline at sunset, gentle lens flare"
+    }
+  ]
+}
