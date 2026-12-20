@@ -1,8 +1,9 @@
 #!/usr/bin/env python3
 """
-Wan video tool (Alibaba Cloud Model Studio / DashScope).
+AI video tool: Alibaba Wan (DashScope) or Magic Hour.
 
-Generate walkthrough clips with Alibaba's Wan models, then join them into one video.
+Generate walkthrough clips, then join them into one video.
+Pick the service with --provider wan|magichour (default: env VIDEO_PROVIDER, else wan).
 
 Commands:
   t2v    text -> video
@@ -12,15 +13,21 @@ Commands:
   join   join existing mp4 clips into one (needs ffmpeg)
   status check a task id
 
-Images can be a public URL or a local file (sent as base64).
-API key: env DASHSCOPE_API_KEY (in the Claude cloud session the proxy injects it,
+Images can be a public URL or a local file (Wan: sent as base64; Magic Hour: uploaded first).
+Magic Hour key: env MAGIC_HOUR_API_KEY. Default model ltx-2.5 at 480p (works on the free plan);
+use --model / --resolution for better ones (e.g. kling-3.0, seedance-2.5, 1080p).
+Wan key: env DASHSCOPE_API_KEY (in the Claude cloud session the proxy injects it,
 so any placeholder works). Region: env DASHSCOPE_BASE_URL
 (default https://dashscope-intl.aliyuncs.com; mainland China: https://dashscope.aliyuncs.com).
 """
-import argparse, base64, json, mimetypes, os, shutil, ssl, subprocess, sys, time, urllib.error, urllib.request
+import argparse, base64, json, mimetypes, os, shutil, ssl, subprocess, sys, time, urllib.error, urllib.parse, urllib.request
 
 BASE = os.environ.get("DASHSCOPE_BASE_URL", "https://dashscope-intl.aliyuncs.com").rstrip("/")
 KEY = os.environ.get("DASHSCOPE_API_KEY", "proxy-injected")
+MH_BASE = "https://api.magichour.ai"
+MH_KEY = os.environ.get("MAGIC_HOUR_API_KEY", "proxy-injected")
+MH_DEFAULT_MODEL = "ltx-2.5"
+MH_DEFAULT_RES = "480p"
 
 DEFAULT_MODELS = {"t2v": "wan2.2-t2v-plus", "i2v": "wan2.2-i2v-plus", "kf2v": "wan2.1-kf2v-plus"}
 ENDPOINTS = {
@@ -37,9 +44,9 @@ def _ctx():
     return ssl.create_default_context(cafile=ca) if ca else ssl.create_default_context()
 
 
-def _req(method, path_or_url, body=None, headers=None):
+def _req(method, path_or_url, body=None, headers=None, key=None):
     url = path_or_url if path_or_url.startswith("http") else BASE + path_or_url
-    h = {"Authorization": f"Bearer {KEY}", "Content-Type": "application/json"}
+    h = {"Authorization": f"Bearer {key or KEY}", "Content-Type": "application/json"}
     h.update(headers or {})
     data = json.dumps(body).encode() if body is not None else None
     req = urllib.request.Request(url, data=data, headers=h, method=method)
@@ -114,7 +121,82 @@ def download(url, dest):
     return dest
 
 
-def run(kind, out, **kw):
+# ---------------- Magic Hour ----------------
+
+def mh(method, path, body=None):
+    return _req(method, MH_BASE + path, body, key=MH_KEY)
+
+
+def mh_upload(src):
+    """Public URL or already-uploaded path as-is; local file -> upload, return file_path."""
+    if src.startswith(("http://", "https://", "api-assets/", "saved-items/")):
+        return src
+    ext = os.path.splitext(src)[1].lstrip(".").lower() or "png"
+    item = mh("POST", "/v1/files/upload-urls", {"items": [{"type": "image", "extension": ext}]})["items"][0]
+    with open(src, "rb") as f:
+        data = f.read()
+    req = urllib.request.Request(item["upload_url"], data=data, method="PUT")
+    try:
+        urllib.request.urlopen(req, context=_ctx(), timeout=300).close()
+    except urllib.error.HTTPError as e:
+        sys.exit(f"Upload failed HTTP {e.code}: {e.read().decode(errors='replace')[:300]}")
+    except urllib.error.URLError as e:
+        host = urllib.parse.urlsplit(item["upload_url"]).hostname
+        sys.exit(f"Upload to {host} failed ({e.reason}). If the network blocks that host, allow it.")
+    print(f"uploaded {os.path.basename(src)} -> {item['file_path']}", flush=True)
+    return item["file_path"]
+
+
+def mh_run(kind, out, prompt, model=None, image=None, first=None, last=None, resolution=None,
+           duration=None, size=None, orientation=None, negative=None, seed=None, name=None):
+    body = {"end_seconds": float(duration or 5), "style": {"prompt": prompt},
+            "model": model or MH_DEFAULT_MODEL, "resolution": (resolution or MH_DEFAULT_RES).lower()}
+    if name:
+        body["name"] = name
+    if kind == "t2v":
+        if orientation:
+            body["orientation"] = orientation
+        elif size:
+            w, h = (int(x) for x in size.replace("x", "*").split("*"))
+            body["orientation"] = "portrait" if h > w else "square" if h == w else "landscape"
+        path = "/v1/text-to-video"
+    else:
+        assets = {"image_file_path": mh_upload(image or first)}
+        if kind == "kf2v":
+            assets["end_image_file_path"] = mh_upload(last)
+        body["assets"] = assets
+        path = "/v1/image-to-video"
+    r = mh("POST", path, body)
+    pid = r["id"]
+    print(f"project {pid} submitted ({body['model']}, {body['resolution']}, "
+          f"~{r.get('credits_charged', '?')} credits)", flush=True)
+    url = mh_wait(pid)
+    return download(url, out)
+
+
+def mh_wait(pid, every=10, timeout=1800):
+    start = time.time()
+    while True:
+        r = mh("GET", f"/v1/video-projects/{pid}")
+        st = r.get("status")
+        print(f"  [{int(time.time() - start)}s] {st}", flush=True)
+        if st == "complete":
+            d = r.get("downloads") or ([r["download"]] if r.get("download") else [])
+            if not d:
+                sys.exit(f"Project {pid} complete but has no download URL")
+            return d[0]["url"]
+        if st in ("error", "canceled"):
+            sys.exit(f"Project {pid} {st}: {json.dumps(r.get('error'), ensure_ascii=False)}")
+        if time.time() - start > timeout:
+            sys.exit(f"Timed out waiting for {pid}")
+        time.sleep(every)
+
+
+def run(kind, out, provider=None, **kw):
+    provider = (provider or os.environ.get("VIDEO_PROVIDER") or "wan").lower()
+    if provider in ("magichour", "magic-hour", "mh"):
+        return mh_run(kind, out, **kw)
+    kw.pop("orientation", None); kw.pop("name", None)
     url = wait(submit(kind, build(kind, **kw)))
     return download(url, out)
 
@@ -146,6 +228,8 @@ def cmd_shots(a):
     for i, shot in enumerate(spec["shots"], 1):
         s = {**defaults, **shot}
         name = s.pop("name", f"shot{i:02d}")
+        if s.get("provider") == "magichour":
+            s["name"] = name
         kind = s.pop("type")
         for k in ("image", "first", "last"):
             if k in s and not s[k].startswith(("http", "data:", "oss://")):
@@ -172,13 +256,14 @@ def main():
         x.add_argument("--duration", type=int, help="seconds, if the model supports it")
         x.add_argument("--negative")
         x.add_argument("--seed", type=int)
+        x.add_argument("--provider", choices=["wan", "magichour"], help="default: env VIDEO_PROVIDER or wan")
 
-    t = sp.add_parser("t2v"); common(t); t.add_argument("--size", help="e.g. 1920*1080 or 1080*1920")
+    t = sp.add_parser("t2v"); common(t); t.add_argument("--size", help="e.g. 1920*1080 or 1080*1920"); t.add_argument("--orientation", choices=["landscape", "portrait", "square"])
     i = sp.add_parser("i2v"); common(i); i.add_argument("--image", required=True); i.add_argument("--resolution")
     k = sp.add_parser("kf2v"); common(k); k.add_argument("--first", required=True); k.add_argument("--last", required=True); k.add_argument("--resolution")
     s = sp.add_parser("shots"); s.add_argument("file"); s.add_argument("--force", action="store_true"); s.add_argument("--no-join", action="store_true")
     j = sp.add_parser("join"); j.add_argument("clips", nargs="+"); j.add_argument("--out", required=True)
-    st = sp.add_parser("status"); st.add_argument("task_id")
+    st = sp.add_parser("status"); st.add_argument("task_id"); st.add_argument("--provider", choices=["wan", "magichour"])
     a = p.parse_args()
 
     if a.cmd in ("t2v", "i2v", "kf2v"):
@@ -189,7 +274,9 @@ def main():
     elif a.cmd == "join":
         join(a.clips, a.out)
     elif a.cmd == "status":
-        print(json.dumps(_req("GET", f"/api/v1/tasks/{a.task_id}"), indent=2, ensure_ascii=False))
+        prov = (a.provider or os.environ.get("VIDEO_PROVIDER") or "wan").lower()
+        r = mh("GET", f"/v1/video-projects/{a.task_id}") if prov == "magichour" else _req("GET", f"/api/v1/tasks/{a.task_id}")
+        print(json.dumps(r, indent=2, ensure_ascii=False))
 
 
 if __name__ == "__main__":

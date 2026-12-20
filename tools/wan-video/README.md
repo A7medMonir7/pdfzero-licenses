@@ -1,6 +1,6 @@
-# Wan video tool (Alibaba)
+# AI video tool (Alibaba Wan or Magic Hour)
 
-A small script that uses Alibaba's **Wan** models (via DashScope / Model Studio) to build a
+A small script that uses Alibaba's **Wan** models (via DashScope / Model Studio) or **Magic Hour** to build a
 real-estate walkthrough video: tower exterior, then a fly-in through the window, then room to room.
 
 Needs Python 3 only (no packages). `ffmpeg` is used only to join the clips.
@@ -10,6 +10,15 @@ Needs Python 3 only (no packages). `ffmpeg` is used only to join the clips.
 - Outside the Claude cloud session: `export DASHSCOPE_API_KEY=sk-...`
 - Key from the China (Beijing) region instead of International (Singapore)?
   `export DASHSCOPE_BASE_URL=https://dashscope.aliyuncs.com`
+
+## Magic Hour
+Add `--provider magichour` to any command (or `export VIDEO_PROVIDER=magichour`, or put
+`"provider": "magichour"` in the `defaults` of `shots.json`).
+- Key: `export MAGIC_HOUR_API_KEY=mh_live_...` (outside the Claude cloud session).
+- Default model `ltx-2.5` at `480p`, which the free plan allows (free clips up to 10 s).
+- Better quality on a paid plan: `--model kling-3.0 --resolution 1080p` or `--model seedance-2.5`.
+  First+last frame (`kf2v`) works with models that support an end frame, such as
+  ltx-2.5, kling-3.0, seedance-1.5/2.x, wan-3.0, veo3.1.
 
 ## Quick use
 ```bash
