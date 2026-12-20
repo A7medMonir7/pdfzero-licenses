@@ -1,0 +1,57 @@
+{
+  "out_dir": "out",
+  "final": "walkthrough.mp4",
+  "defaults": {
+    "provider": "imagine",
+    "aspect": "16:9"
+  },
+  "shots": [
+    {
+      "name": "tower",
+      "type": "t2i",
+      "prompt": "Slim luxury residential tower with warm bronze fins and floor-to-ceiling glass, golden hour, lush golf course in front, city skyline behind, photoreal architectural render"
+    },
+    {
+      "name": "living",
+      "type": "i2i",
+      "images": ["out/01_tower.png"],
+      "prompt": "Interior of a penthouse in this tower: sunken living lounge, walnut wall panels, backlit golden onyx wall, sculptural copper pendant lights, floor-to-ceiling windows over the golf course at sunset, photoreal"
+    },
+    {
+      "name": "kitchen",
+      "type": "i2i",
+      "images": ["out/02_living.png"],
+      "prompt": "Same penthouse, open kitchen with white marble island and bar stools, walnut cabinetry, glass wine wall, same sunset light and materials, photoreal"
+    },
+    {
+      "name": "master",
+      "type": "i2i",
+      "images": ["out/02_living.png"],
+      "prompt": "Same penthouse, master bedroom with upholstered headboard, onyx feature wall, walnut floor, window to the skyline at sunset, same materials and light, photoreal"
+    },
+    {
+      "name": "fly_into_living",
+      "type": "kf2v",
+      "first": "out/01_tower.png",
+      "last": "out/02_living.png",
+      "duration": 5,
+      "prompt": "Camera flies toward the tower and glides through a floor-to-ceiling window into the living room, one continuous smooth cinematic move"
+    },
+    {
+      "name": "living_to_kitchen",
+      "type": "kf2v",
+      "first": "out/02_living.png",
+      "last": "out/03_kitchen.png",
+      "duration": 5,
+      "prompt": "Smooth steadicam dolly from the living lounge into the kitchen, warm sunset light"
+    },
+    {
+      "name": "kitchen_to_master",
+      "type": "kf2v",
+      "first": "out/03_kitchen.png",
+      "last": "out/04_master.png",
+      "duration": 5,
+      "prompt": "Steadicam glides along a walnut corridor past the onyx wall into the master bedroom facing the skyline"
+    }
+  ]
+}

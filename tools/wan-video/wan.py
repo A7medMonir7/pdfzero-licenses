@@ -1,11 +1,14 @@
 #!/usr/bin/env python3
 """
-AI video tool: Alibaba Wan (DashScope) or Magic Hour.
+AI image + video tool: ImagineArt, Alibaba Wan (DashScope) or Magic Hour.
 
-Generate walkthrough clips, then join them into one video.
-Pick the service with --provider wan|magichour (default: env VIDEO_PROVIDER, else wan).
+Generate stills and walkthrough clips, then join the clips into one video.
+Pick the service with --provider imagine|wan|magichour (default: env VIDEO_PROVIDER, else wan).
 
 Commands:
+  t2i    text -> image            (ImagineArt only)
+  i2i    reference image(s) + prompt -> image (ImagineArt only)
+  models list ImagineArt models and their inputs
   t2v    text -> video
   i2v    one image + prompt -> video
   kf2v   first frame + last frame + prompt -> video (camera move between two shots)
@@ -13,6 +16,8 @@ Commands:
   join   join existing mp4 clips into one (needs ffmpeg)
   status check a task id
 
+ImagineArt key: env IMAGINE_API_KEY. Defaults: seedream-5.5 (images), seedance-2.0-fast-frames
+(video); any model from `models` works with --model, extra inputs with --input key=value.
 Images can be a public URL or a local file (Wan: sent as base64; Magic Hour: uploaded first).
 Magic Hour key: env MAGIC_HOUR_API_KEY. Default model ltx-2.5 at 480p (works on the free plan);
 use --model / --resolution for better ones (e.g. kling-3.0, seedance-2.5, 1080p).
@@ -20,6 +25,7 @@ Wan key: env DASHSCOPE_API_KEY (in the Claude cloud session the proxy injects it
 so any placeholder works). Region: env DASHSCOPE_BASE_URL
 (default https://dashscope-intl.aliyuncs.com; mainland China: https://dashscope.aliyuncs.com).
 """
+import imagine
 import argparse, base64, json, mimetypes, os, shutil, ssl, subprocess, sys, time, urllib.error, urllib.parse, urllib.request
 
 BASE = os.environ.get("DASHSCOPE_BASE_URL", "https://dashscope-intl.aliyuncs.com").rstrip("/")
@@ -192,8 +198,17 @@ def mh_wait(pid, every=10, timeout=1800):
         time.sleep(every)
 
 
+IMAGINE_ONLY = ("aspect", "extra", "audio", "images")
+
+
 def run(kind, out, provider=None, **kw):
     provider = (provider or os.environ.get("VIDEO_PROVIDER") or "wan").lower()
+    if provider in ("imagine", "imagineart"):
+        return imagine.run(kind, out, download, **kw)
+    if kind in ("t2i", "i2i"):
+        sys.exit("Image generation (t2i/i2i) is only available with --provider imagine")
+    for k in IMAGINE_ONLY:
+        kw.pop(k, None)
     if provider in ("magichour", "magic-hour", "mh"):
         return mh_run(kind, out, **kw)
     kw.pop("orientation", None); kw.pop("name", None)
@@ -231,16 +246,23 @@ def cmd_shots(a):
         if s.get("provider") == "magichour":
             s["name"] = name
         kind = s.pop("type")
+        local = lambda v: v if v.startswith(("http", "data:", "oss://")) else os.path.join(base_dir, v)
         for k in ("image", "first", "last"):
-            if k in s and not s[k].startswith(("http", "data:", "oss://")):
-                s[k] = os.path.join(base_dir, s[k])
-        dest = os.path.join(outdir, f"{i:02d}_{name}.mp4")
+            if k in s:
+                s[k] = local(s[k])
+        if "images" in s:
+            s["images"] = [local(v) for v in s["images"]]
+        if isinstance(s.get("input"), dict):  # {"input": {"generate_audio": true}} -> --input pairs
+            s["extra"] = [f"{k}={json.dumps(v)}" for k, v in s.pop("input").items()]
+        is_image = kind in ("t2i", "i2i")
+        dest = os.path.join(outdir, f"{i:02d}_{name}.{'png' if is_image else 'mp4'}")
         if os.path.exists(dest) and not a.force:
             print(f"skip {dest} (exists, use --force to redo)")
         else:
             print(f"\n== {i}/{len(spec['shots'])} {name} ({kind})")
             run(kind, dest, **s)
-        clips.append(dest)
+        if not is_image:
+            clips.append(dest)
     if not a.no_join and len(clips) > 1:
         join(clips, os.path.join(outdir, spec.get("final", "walkthrough.mp4")))
 
@@ -256,17 +278,26 @@ def main():
         x.add_argument("--duration", type=int, help="seconds, if the model supports it")
         x.add_argument("--negative")
         x.add_argument("--seed", type=int)
-        x.add_argument("--provider", choices=["wan", "magichour"], help="default: env VIDEO_PROVIDER or wan")
+        x.add_argument("--provider", choices=["imagine", "wan", "magichour"], help="default: env VIDEO_PROVIDER or wan")
+        x.add_argument("--aspect", help="aspect ratio, e.g. 16:9 or 9:16 (ImagineArt)")
+        x.add_argument("--input", dest="extra", action="append", metavar="KEY=VALUE",
+                       help="extra model input, repeatable (ImagineArt), e.g. --input generate_audio=true")
 
+    ti = sp.add_parser("t2i"); common(ti); ti.add_argument("--resolution", help="e.g. 1K, 2K")
+    ii = sp.add_parser("i2i"); common(ii); ii.add_argument("--image", dest="images", action="append", required=True,
+                                                         help="reference image, repeatable"); ii.add_argument("--resolution")
+    mo = sp.add_parser("models"); mo.add_argument("--type", choices=["image", "video"])
     t = sp.add_parser("t2v"); common(t); t.add_argument("--size", help="e.g. 1920*1080 or 1080*1920"); t.add_argument("--orientation", choices=["landscape", "portrait", "square"])
     i = sp.add_parser("i2v"); common(i); i.add_argument("--image", required=True); i.add_argument("--resolution")
     k = sp.add_parser("kf2v"); common(k); k.add_argument("--first", required=True); k.add_argument("--last", required=True); k.add_argument("--resolution")
     s = sp.add_parser("shots"); s.add_argument("file"); s.add_argument("--force", action="store_true"); s.add_argument("--no-join", action="store_true")
     j = sp.add_parser("join"); j.add_argument("clips", nargs="+"); j.add_argument("--out", required=True)
-    st = sp.add_parser("status"); st.add_argument("task_id"); st.add_argument("--provider", choices=["wan", "magichour"])
+    st = sp.add_parser("status"); st.add_argument("task_id"); st.add_argument("--provider", choices=["imagine", "wan", "magichour"])
     a = p.parse_args()
 
-    if a.cmd in ("t2v", "i2v", "kf2v"):
+    if a.cmd == "models":
+        imagine.list_models(a.type)
+    elif a.cmd in ("t2i", "i2i", "t2v", "i2v", "kf2v"):
         kw = {k: v for k, v in vars(a).items() if k not in ("cmd", "out") and v is not None}
         run(a.cmd, a.out, **kw)
     elif a.cmd == "shots":
@@ -275,7 +306,12 @@ def main():
         join(a.clips, a.out)
     elif a.cmd == "status":
         prov = (a.provider or os.environ.get("VIDEO_PROVIDER") or "wan").lower()
-        r = mh("GET", f"/v1/video-projects/{a.task_id}") if prov == "magichour" else _req("GET", f"/api/v1/tasks/{a.task_id}")
+        if prov in ("imagine", "imagineart"):
+            r = imagine.status(a.task_id)
+        elif prov == "magichour":
+            r = mh("GET", f"/v1/video-projects/{a.task_id}")
+        else:
+            r = _req("GET", f"/api/v1/tasks/{a.task_id}")
         print(json.dumps(r, indent=2, ensure_ascii=False))
 
 
