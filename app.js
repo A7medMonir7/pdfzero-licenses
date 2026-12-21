@@ -159,7 +159,23 @@ function applyLang() {
   btn.textContent = lang === 'ar' ? 'EN' : 'عربي';
   btn.setAttribute('aria-label', lang === 'ar' ? 'Switch to English' : 'التبديل للعربي');
   renderPrices();
+  showVersion();
 }
+
+// The version shown on the page follows the latest GitHub release (the download
+// buttons already serve it); without a network answer the number in the HTML stays.
+let latestVersion = null;
+function showVersion() {
+  if (!latestVersion) return;
+  document.querySelectorAll('[data-ver]').forEach((el) => { el.textContent = el.textContent.replace(/\d+\.\d+\.\d+/, latestVersion); });
+}
+fetch('https://api.github.com/repos/A7medMonir7/pdfzero-licenses/releases/latest', { headers: { Accept: 'application/vnd.github+json' } })
+  .then((r) => (r.ok ? r.json() : null))
+  .then((rel) => {
+    const v = /^v?(\d+\.\d+\.\d+)$/.exec(rel?.tag_name || '');
+    if (v) { latestVersion = v[1]; showVersion(); }
+  })
+  .catch(() => {});
 
 document.getElementById('langToggle').addEventListener('click', () => {
   lang = lang === 'ar' ? 'en' : 'ar';
