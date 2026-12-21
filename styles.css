@@ -348,3 +348,16 @@ details p { color: var(--muted); margin: 14px 0 0; }
   .hero { padding: 48px 0 72px; }
   .cta .btn { flex: 1 1 auto; white-space: nowrap; padding-inline: 18px; }
 }
+
+/* Video tutorials */
+.tuts { display: grid; grid-template-columns: repeat(2, 1fr); gap: 24px; }
+.tut { background: var(--card); border: 1px solid var(--line); border-radius: var(--radius); overflow: hidden; }
+.tut video { display: block; width: 100%; height: auto; aspect-ratio: 16 / 10; background: #0b0c0f; }
+.tut-body { padding: 16px 20px 18px; position: relative; padding-inline-start: 62px; }
+.tut-num { position: absolute; inset-inline-start: 18px; top: 18px; width: 30px; height: 30px; border-radius: 50%; background: var(--accent); color: #fff; display: grid; place-items: center; font-weight: 700; font-size: 14px; }
+.tut h3 { font-size: 18px; margin: 0 0 4px; }
+.tut p { color: var(--muted); font-size: 15px; margin: 0; }
+.tut-manual { margin-top: 36px; text-align: center; }
+.tut-manual p { color: var(--muted); font-size: 17px; margin: 0 0 14px; }
+.tut-manual .cta-actions { justify-content: center; }
+@media (max-width: 760px) { .tuts { grid-template-columns: 1fr; } }

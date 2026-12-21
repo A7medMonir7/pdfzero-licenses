@@ -97,6 +97,28 @@ const EN = {
   contact_title: 'Get in touch', contact_sub: 'To subscribe, ask a question or request an activation key.',
   contact_wa: 'WhatsApp', contact_email: 'Send an email',
   footer_tag: 'Shop-drawing software for PDF and DWG files, for engineers and technical offices.',
+  tut_eyebrow: "Learn the app",
+  tut_title: "Video tutorials",
+  tut_sub: "8 short videos, each under a minute and a half, with Arabic captions on screen.",
+  manual_line: "Want every detail? The user guide covers every feature, with pictures.",
+  manual_read: "Read the guide",
+  nav_tutorials: "Videos",
+  v_open_t: "Opening files",
+  v_open_d: "PDFs, pages in tabs, DWG/DXF, and making it your default app.",
+  v_walls_t: "Scale and walls",
+  v_walls_d: "Set the drawing scale and draw walls with real thickness in millimetres.",
+  v_doors_t: "Doors, windows and dimensions",
+  v_doors_d: "Doors and windows that sit on the wall, and dimensions that follow the scale.",
+  v_edit_t: "Editing the drawing",
+  v_edit_d: "Recognize, then move, copy and delete anything in the PDF.",
+  v_text_t: "Editing text",
+  v_text_d: "Change any word on the sheet in its own font, or in every file at once.",
+  v_stamp_t: "Excel Stamp",
+  v_stamp_d: "Stamp each villa's data from an Excel file onto its sheets.",
+  v_batch_t: "Batch Export and watermark",
+  v_batch_d: "Export many files at once, with folders and a watermark.",
+  v_plot_t: "Plot and print",
+  v_plot_d: "Plot at a paper size and a true scale.",
   footer_note: 'Prices in US dollars.',
 };
 const AR = { per_month: 'في الشهر', per_year: 'في السنة', save_note: 'وفّر {x} دولار مقارنة بالشهري' };
@@ -183,5 +205,15 @@ document.querySelectorAll('figure[data-full]').forEach((f) => {
 });
 lb.addEventListener('click', closeLb);
 document.addEventListener('keydown', (e) => { if (e.key === 'Escape') { if (!lb.hidden) closeLb(); setMenu(false); } });
+
+// Recorded WebM files carry no duration: find it once so the seek bar works
+document.querySelectorAll('video').forEach((v) => v.addEventListener('loadedmetadata', () => {
+  if (v.duration !== Infinity) return;
+  const back = () => { v.removeEventListener('durationchange', back); v.currentTime = 0; };
+  v.addEventListener('durationchange', back);
+  v.currentTime = 1e7;
+}));
+// one video at a time
+document.addEventListener('play', (e) => document.querySelectorAll('video').forEach((v) => { if (v !== e.target) v.pause(); }), true);
 
 if (lang !== 'ar') applyLang(); else renderPrices();

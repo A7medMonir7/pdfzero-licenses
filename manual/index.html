@@ -1,0 +1,343 @@
+<!DOCTYPE html>
+<html lang="ar" dir="rtl">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>PDF Zero Pro — دليل الاستخدام</title>
+<meta name="description" content="دليل استخدام PDF Zero Pro: فتح ملفات PDF وDWG، الحوائط والأبواب والأبعاد، تعديل عناصر اللوحة والنصوص، Excel Stamp، Batch Export، والطباعة.">
+<style>
+  @font-face { font-family: "Plex Arabic"; font-weight: 400; src: url("../assets/fonts/ibm-plex-sans-arabic-arabic-400-normal.woff2") format("woff2"); }
+  @font-face { font-family: "Plex Arabic"; font-weight: 700; src: url("../assets/fonts/ibm-plex-sans-arabic-arabic-700-normal.woff2") format("woff2"); }
+  :root { --accent: #d8443c; --ink: #1d1f24; --muted: #5d6270; --line: #e3e5ea; --soft: #f6f7f9; }
+  * { box-sizing: border-box; }
+  body { margin: 0; color: var(--ink); background: #fff; font: 16px/1.85 "Plex Arabic", "Segoe UI", Tahoma, sans-serif; }
+  .wrap { max-width: 860px; margin: 0 auto; padding: 0 24px 60px; }
+  header.cover { background: #15171c; color: #fff; padding: 56px 24px 46px; text-align: center; }
+  header.cover .brand { letter-spacing: 6px; font-weight: 700; color: #ef5b52; font-size: 15px; direction: ltr; }
+  header.cover h1 { margin: 10px 0 6px; font-size: 38px; }
+  header.cover p { margin: 0; color: #b9bdc8; }
+  nav.toc { background: var(--soft); border: 1px solid var(--line); border-radius: 12px; padding: 18px 22px; margin: 28px 0; }
+  nav.toc h2 { margin: 0 0 8px; font-size: 18px; border: 0; padding: 0; }
+  nav.toc ol { margin: 0; padding-inline-start: 22px; columns: 2; column-gap: 28px; }
+  nav.toc a { color: var(--ink); text-decoration: none; }
+  nav.toc a:hover { color: var(--accent); }
+  h2 { font-size: 25px; margin: 44px 0 10px; padding-bottom: 6px; border-bottom: 2px solid var(--accent); }
+  h3 { font-size: 19px; margin: 26px 0 6px; }
+  p { margin: 8px 0; }
+  b.ui, kbd, code, .keys { direction: ltr; unicode-bidi: isolate; }
+  b.ui { font-weight: 700; color: #a12a23; }
+  kbd { display: inline-block; background: #f1f2f5; border: 1px solid #cfd2da; border-bottom-width: 2px; border-radius: 5px; padding: 0 6px; font: 600 13px/1.6 "Segoe UI", sans-serif; }
+  figure { margin: 16px 0 20px; }
+  figure img { width: 100%; height: auto; border-radius: 10px; border: 1px solid var(--line); display: block; }
+  figcaption { color: var(--muted); font-size: 14px; margin-top: 6px; text-align: center; }
+  .tip { background: #fff6e6; border: 1px solid #f3d39b; border-radius: 10px; padding: 10px 16px; margin: 12px 0; }
+  .tip::before { content: "💡 "; }
+  .note { background: #eef5ff; border: 1px solid #bfd6f6; border-radius: 10px; padding: 10px 16px; margin: 12px 0; }
+  table { width: 100%; border-collapse: collapse; margin: 12px 0; font-size: 15px; }
+  th, td { border: 1px solid var(--line); padding: 7px 10px; text-align: start; vertical-align: top; }
+  th { background: var(--soft); }
+  td:first-child { white-space: nowrap; }
+  ul, ol { padding-inline-start: 24px; }
+  li { margin: 3px 0; }
+  .video { display: inline-block; margin: 4px 0 8px; color: var(--accent); font-weight: 700; text-decoration: none; }
+  footer { color: var(--muted); font-size: 14px; border-top: 1px solid var(--line); margin-top: 50px; padding-top: 14px; text-align: center; }
+  @media print {
+    body { font-size: 12.5pt; }
+    header.cover { min-height: 27cm; display: flex; flex-direction: column; justify-content: center; padding: 0 24px; -webkit-print-color-adjust: exact; print-color-adjust: exact; break-after: page; }
+    nav.toc { break-after: page; }
+    h2 { break-before: page; }
+    figure, table, .tip, .note { break-inside: avoid; }
+    .video { display: none; }
+    a { color: inherit; }
+  }
+  @media (max-width: 600px) { nav.toc ol { columns: 1; } header.cover h1 { font-size: 30px; } }
+</style>
+</head>
+<body>
+<header class="cover">
+  <div class="brand">PDF ZERO PRO</div>
+  <h1>دليل الاستخدام</h1>
+  <p>الإصدار 1.0 · رسم تنفيذي فوق ملفات PDF و DWG</p>
+</header>
+
+<main class="wrap">
+<nav class="toc" aria-label="المحتويات">
+  <h2>المحتويات</h2>
+  <ol>
+    <li><a href="#install">التسطيب والتفعيل</a></li>
+    <li><a href="#open">فتح الملفات</a></li>
+    <li><a href="#ui">الواجهة</a></li>
+    <li><a href="#scale">السكيل والوحدات والسناب</a></li>
+    <li><a href="#walls">الحوائط</a></li>
+    <li><a href="#doors">الأبواب والشبابيك</a></li>
+    <li><a href="#dims">الأبعاد والغرف</a></li>
+    <li><a href="#draw">الأشكال والنصوص والهاتش</a></li>
+    <li><a href="#edit">تعديل عناصر اللوحة</a></li>
+    <li><a href="#text">تعديل النصوص</a></li>
+    <li><a href="#layers">الطبقات والتحويل</a></li>
+    <li><a href="#raster">أدوات الصور والمناطق</a></li>
+    <li><a href="#stamp">Excel Stamp و Stamped Mode</a></li>
+    <li><a href="#batch">Batch Export والواتر مارك</a></li>
+    <li><a href="#plot">الطباعة والشيتات</a></li>
+    <li><a href="#pages">دمج وتقسيم الصفحات</a></li>
+    <li><a href="#save">الحفظ والنسخ الاحتياطية</a></li>
+    <li><a href="#ai">مساعد الذكاء الاصطناعي</a></li>
+    <li><a href="#keys">اختصارات الكيبورد</a></li>
+    <li><a href="#help">مشاكل وحلول</a></li>
+  </ol>
+</nav>
+
+<h2 id="install">1. التسطيب والتفعيل</h2>
+<p>شغّل ملف التسطيب <b class="ui">PDF-Zero-Pro-Setup.exe</b>. البرنامج بيتسطّب للمستخدم الحالي ومش محتاج صلاحيات Admin.</p>
+<div class="tip">لو ويندوز ظهر رسالة <b class="ui">Windows protected your PC</b>: اضغط <b class="ui">More info</b> ثم <b class="ui">Run anyway</b>. ده بيظهر مع البرامج الجديدة.</div>
+<h3>التجربة المجانية</h3>
+<p>البرنامج بيشتغل <b>14 يوم</b> بكل مميزاته من أول تشغيل. عدد الأيام الباقية ظاهر في الشريط اللي تحت (شارة الترخيص).</p>
+<h3>التفعيل</h3>
+<ol>
+  <li>اضغط شارة الترخيص في الشريط اللي تحت، أو <b class="ui">Help ← Activate / License…</b>.</li>
+  <li>انسخ <b>كود الجهاز</b> (Device ID) وابعته لنا على الواتساب أو الإيميل.</li>
+  <li>الصق المفتاح اللي هيوصلك واضغط <b class="ui">Activate</b>.</li>
+</ol>
+<p>كل مفتاح مربوط بجهاز واحد، والاشتراك بيغطي <b>جهازين</b> (مثلاً مكتب ولابتوب): ابعت كود الجهازين وهيوصلك مفتاح لكل جهاز.</p>
+<h3>التحديثات</h3>
+<p>التحديثات بتنزل لوحدها وبتتسطّب لما تقفل البرنامج. تقدر تدوّر بنفسك من <b class="ui">Help ← Check for updates</b>، ورقم الإصدار في <b class="ui">Help ← About PDF Zero Pro</b>.</p>
+
+<h2 id="open">2. فتح الملفات</h2>
+<a class="video" href="https://a7medmonir7.github.io/pdfzero-licenses/#tutorials">▶ فيديو: فتح الملفات</a>
+<p>البرنامج بيفتح <b>PDF</b> والصور (<b class="ui">PNG, JPG, TIFF, BMP, WebP</b>) وملفات الكاد (<b class="ui">DWG, DXF</b>). كل ملف بيتفتح في tab.</p>
+<ul>
+  <li><b class="ui">File ← Open Drawings…</b> (<span class="keys"><kbd>Ctrl</kbd>+<kbd>O</kbd></span>)، أو اسحب الملفات على النافذة.</li>
+  <li><b class="ui">File ← Open folder…</b> بيدوّر على الرسومات في فولدر كامل.</li>
+  <li>آخر 8 ملفات في قايمة <b class="ui">File</b>.</li>
+  <li>دبل كليك على أي ملف في ويندوز بيفتحه، ولو البرنامج مفتوح بيتفتح tab جديدة في نفس النافذة.</li>
+</ul>
+<figure><img src="img/home.webp" alt="شاشة البداية" loading="lazy"><figcaption>شاشة البداية: Open Drawings أو New Project أو Scan folder</figcaption></figure>
+<h3>PDF فيه أكتر من صفحة</h3>
+<p>البرنامج بيسألك: <b class="ui">All pages in one tab</b> (كل الصفحات في tab واحدة) أو <b class="ui">Each page in its own tab</b> (كل صفحة في tab). صفحة الـ tab ملف جديد اسمه <code>Villa_p2.pdf</code>، و Save بيسألك تحفظه فين، والملف الأصلي مابيتلمسش. لو بتفتح كذا ملف مرة واحدة، علّم <b class="ui">Same for the other files</b> عشان تجاوب مرة واحدة.</p>
+<figure><img src="img/open-pages.webp" alt="سؤال فتح الصفحات" loading="lazy"><figcaption>فتح PDF فيه 3 لوحات</figcaption></figure>
+<figure><img src="img/tabs.webp" alt="كل صفحة في tab" loading="lazy"><figcaption>Each page in its own tab: كل لوحة في tab لوحدها</figcaption></figure>
+<h3>ملفات DWG و DXF</h3>
+<p>ملفات <b class="ui">DXF</b> بتتفتح على طول. ملفات <b class="ui">DWG</b> محتاجة على الجهاز AutoCAD أو البرنامج المجاني <b class="ui">ODA File Converter</b>، ولو مش موجودين البرنامج بيعرض لينك التحميل.</p>
+<p>وانت بتفتح الملف بتختار:</p>
+<ul>
+  <li><b class="ui">What to open</b>: الموديل كله، أو شيت (Layout) بمقياس 1:1 بكل الـ Views اللي فيه، أو View واحد.</li>
+  <li><b class="ui">Layers</b>: الطبقات اللي تدخل (<b class="ui">All</b> / <b class="ui">None</b>).</li>
+  <li><b class="ui">Import scale</b>: السكيل، أو <b class="ui">Automatic</b> عشان يطلع على مقاس ورق مناسب.</li>
+</ul>
+<p>الطبقات والبلوكات والهاتشات بتيجي حقيقية: تعديل جوه بلوك واحد بيغيّر كل نسخه. البرنامج كمان بيتعرّف على نوع اللوحة (مسقط، سقف، واجهة، قطاع) والسكيل.</p>
+<figure><img src="img/cad-import.webp" alt="نافذة استيراد الكاد" loading="lazy"><figcaption>اختيار الطبقات والسكيل لملف DXF</figcaption></figure>
+<figure><img src="img/cad-result.webp" alt="ملف DXF مفتوح" loading="lazy"><figcaption>ملف DXF بعد الفتح</figcaption></figure>
+<h3>خليه البرنامج الأساسي</h3>
+<p><b class="ui">Help ← Set as default app…</b> بيفتح صفحة البرامج الأساسية في ويندوز، اختار منها <b class="ui">PDF Zero Pro</b> للـ PDF والصور والـ DWG. أو كليك يمين على أي ملف ← <b class="ui">Open with</b> ← <b class="ui">Choose another app</b> ← <b class="ui">PDF Zero Pro</b> ← <b class="ui">Always</b>.</p>
+<figure><img src="img/help-menu.webp" alt="قايمة Help" loading="lazy"><figcaption>Help ← Set as default app</figcaption></figure>
+
+<h2 id="ui">3. الواجهة</h2>
+<ul>
+  <li><b>القوايم</b> فوق: <b class="ui">File, Edit, View, Layer, Region, Transform, Batch, Window, Help</b>.</li>
+  <li><b>شريط الخيارات</b> تحت القوايم: إعدادات الأداة المختارة (اللون، السمك، النوع…) وأزرار <b class="ui">Undo / Redo</b> و <b class="ui">Apply</b> و <b class="ui">Save</b>.</li>
+  <li><b>شريط الأدوات</b> على الشمال: الأبعاد، التحديد، الرسم، الحوائط، الأبواب، النصوص، وأدوات الصور. اضغط <b class="ui">Edit</b> فوقه عشان ترتّب الأدوات.</li>
+  <li><b>درج Documents</b> على الشمال: الملفات المفتوحة، Stamped Mode، Excel Stamp Mode، Edit Text Mode.</li>
+  <li><b>اللوحات</b> على اليمين: <b class="ui">Properties, Layers, Redaction, History, Settings</b>. تقدر تخفيها من <b class="ui">View ← Hide panels</b>.</li>
+  <li><b>درج BATCH EXPORT</b> على الحافة اليمين.</li>
+  <li><b>الشريط اللي تحت</b>: الزووم، رقم الصفحة، الإحداثيات، السكيل والوحدات، وأزرار <b class="ui">SNAP, ORTHO, POLAR, GRID, VECTOR</b>.</li>
+</ul>
+<p>الزووم بعجلة الماوس، والتنقل بأداة <b class="ui">Hand</b> أو بالضغط على عجلة الماوس. <b class="ui">Fit page</b> و <b class="ui">Fit width</b> و <b class="ui">100%</b> تحت في النص. الثيم الفاتح من <b class="ui">View ← Switch to light theme</b>.</p>
+
+<h2 id="scale">4. السكيل والوحدات والسناب</h2>
+<p>قبل أي رسم أو قياس، اختار <b class="ui">Scale</b> من الشريط اللي تحت (مثلاً 1:50 أو 1:75 أو 1:100)، و <b class="ui">Units</b> (mm, cm, m). كل الأطوال والسمك بتتحسب بالمقاس الحقيقي: الطول الحقيقي = المقاس على الورق × السكيل.</p>
+<figure><img src="img/wall-tool.webp" alt="أداة الحائط والسكيل" loading="lazy"><figcaption>السكيل 1:75 في الشريط اللي تحت، وإعدادات الحائط فوق وعلى اليمين</figcaption></figure>
+<ul>
+  <li><b class="ui">SNAP</b> (<kbd>F3</kbd>): المؤشر بيلقط نهايات (END) ومنتصفات (MID) وتقاطعات (INT) ومراكز ومحيطات، من خطوط الـ PDF ومن رسوماتك.</li>
+  <li><b class="ui">ORTHO</b> (<kbd>F8</kbd>) أو امسك <kbd>Shift</kbd>: رسم أفقي ورأسي بس.</li>
+  <li><b class="ui">POLAR</b>: زوايا كل 15° أو 30° أو 45°.</li>
+  <li><b class="ui">GRID</b> (<kbd>F7</kbd>): شبكة 5 أو 10 أو 20 أو 50 مم.</li>
+</ul>
+<div class="tip">الأرقام العربية والفاصلة العشرية مقبولة في أي خانة مقاس.</div>
+
+<h2 id="walls">5. الحوائط</h2>
+<a class="video" href="https://a7medmonir7.github.io/pdfzero-licenses/#tutorials">▶ فيديو: السكيل والحوائط</a>
+<ol>
+  <li>اختار أداة <b class="ui">Wall</b>.</li>
+  <li>من شريط الخيارات أو لوحة <b class="ui">Settings</b>: النوع الجاهز (مثلاً Block 200)، السمك بالمليمتر، الهاتش ولونه وسكيله، و <b class="ui">Mode</b> (مستقيم أو مقوّس).</li>
+  <li>اضغط نقطة البداية وبعدين كل ركن. الطول بيظهر وانت بترسم.</li>
+  <li><kbd>Enter</kbd> أو دبل كليك عشان تخلّص. <kbd>Esc</kbd> بيلغي الحائط اللي بترسمه.</li>
+</ol>
+<figure><img src="img/wall-drawing.webp" alt="رسم حائط" loading="lazy"><figcaption>الطول بيظهر جنب المؤشر وانت بترسم</figcaption></figure>
+<figure><img src="img/walls-done.webp" alt="حوائط جديدة" loading="lazy"><figcaption>ملحق جديد متوصّل بحوائط اللوحة</figcaption></figure>
+<p>الحوائط بتتقابل في الأركان لوحدها. لتعديل حائط: اختاره بأداة <b class="ui">Pointer</b> واسحب نقطه، أو غيّر السمك والهاتش من <b class="ui">Properties</b>. وفيه كمان <b class="ui">Trim / Extend</b> و <b class="ui">Fillet</b> و <b class="ui">Connection Corner</b> لتظبيط التقاطعات.</p>
+
+<h2 id="doors">6. الأبواب والشبابيك</h2>
+<a class="video" href="https://a7medmonir7.github.io/pdfzero-licenses/#tutorials">▶ فيديو: الأبواب والشبابيك والأبعاد</a>
+<p>أدوات <b class="ui">Door</b> و <b class="ui">Window</b> بتتركب على الحائط: مرّر الماوس على أي حائط (مرسوم أو من الـ PDF) وهتشوف معاينة قبل ما تضغط. الباب بيقطع فتحته في الحائط لوحده. العرض والاتجاه والنوع من إعدادات الأداة.</p>
+<figure><img src="img/door-preview.webp" alt="معاينة باب على الحائط" loading="lazy"><figcaption>معاينة الباب قبل التركيب</figcaption></figure>
+
+<h2 id="dims">7. الأبعاد والغرف</h2>
+<h3>الأبعاد</h3>
+<p><b class="ui">Linear Dim</b>: اضغط البداية والنهاية، وبعدين مكان خط البُعد. الرقم بيتحسب بالسكيل. كمّل ضغط عشان تعمل سلسلة أبعاد، والمجموع (Σ) بيظهر لوحده.</p>
+<p>وفيه كمان: <b class="ui">Angle Dim</b> للزوايا، <b class="ui">Radius Dim</b> و <b class="ui">Diameter Dim</b> للدواير، <b class="ui">Arc Dim</b> لطول القوس، و <b class="ui">Area Dim</b> للمساحة.</p>
+<p>من <b class="ui">Settings</b>: الوحدة، عدد العلامات العشرية، حجم الرقم، شكل الطرفين، الألوان، ونص بدل الرقم أو جنبه. <b class="ui">Straighten to H/V</b> بيعدّل البُعد أفقي أو رأسي.</p>
+<figure><img src="img/dims.webp" alt="بُعد خطي" loading="lazy"><figcaption>بُعد 5.50 م بالسكيل 1:75</figcaption></figure>
+<h3>الغرف</h3>
+<p>أداة <b class="ui">Room</b>: اضغط جوه مساحة مقفولة والبرنامج بيتعرّف عليها، أو اضغط الأركان بنفسك وبعدين <kbd>Enter</kbd> أو دبل كليك. الاسم والمساحة بيظهروا على اللوحة، ومن <b class="ui">Settings</b> تختار التعبئة (لون أو هاتش) والشفافية وشكل الكتابة.</p>
+<div class="note">لو اللوحة فيها فتحات أبواب من غير خطوط مقفولة، البرنامج ممكن مايلاقيش الغرفة لوحدها: ارسم أركانها بالضغط.</div>
+
+<h2 id="draw">8. الأشكال والنصوص والهاتش</h2>
+<ul>
+  <li><b class="ui">Line, Rectangle, Ellipse, Triangle, Polygon</b>: أشكال بلون الخط والتعبئة والسمك من شريط الخيارات.</li>
+  <li><b class="ui">Hatch</b>: ارسم منطقة بهاتش (خرسانة، حجر…) وغيّر النمط والسكيل والزاوية واللون.</li>
+  <li><b class="ui">Text</b>: نص جديد بأي خط على الجهاز، بالحجم واللون و Bold / Italic.</li>
+  <li><b class="ui">Insert image</b>: صورة (لوجو، ختم، توقيع) فوق اللوحة.</li>
+  <li><b class="ui">Match</b>: انقل خصائص عنصر لعنصر تاني.</li>
+</ul>
+
+<h2 id="edit">9. تعديل عناصر اللوحة</h2>
+<a class="video" href="https://a7medmonir7.github.io/pdfzero-licenses/#tutorials">▶ فيديو: تعديل عناصر اللوحة</a>
+<p>من <b class="ui">Layer ← Recognize PDF elements into editable layers</b> البرنامج بيحوّل الصفحة لعناصر تقدر تمسكها: حوائط، أبواب، شبابيك، هاتشات، بلوكات، ونصوص. ملفات الـ DWG بتحتفظ ببلوكاتها وطبقاتها الحقيقية.</p>
+<figure><img src="img/recognized.webp" alt="عنصر مختار" loading="lazy"><figcaption>بعد Recognize: اضغط على أي عنصر عشان تختاره</figcaption></figure>
+<ul>
+  <li><b>تحديد</b>: اضغط على العنصر، أو اسحب مستطيل حوالين كذا عنصر، و <kbd>Shift</kbd>+ضغط يضيف للتحديد.</li>
+  <li><b>تحريك</b>: اسحب العنصر.</li>
+  <li><b>نسخ</b>: <span class="keys"><kbd>Ctrl</kbd>+سحب</span>، أو <span class="keys"><kbd>Ctrl</kbd>+<kbd>D</kbd></span>.</li>
+  <li><b>مسح</b>: <kbd>Delete</kbd>.</li>
+  <li><b>جوه البلوك</b>: دبل كليك على البلوك (أو <b class="ui">Enter element</b>) عشان تعدّل خطوطه، و <kbd>Esc</kbd> للخروج.</li>
+  <li><b>الهاتش</b>: اختار الهاتش وغيّر النمط والسكيل واللون من اللوحة اللي بتظهر.</li>
+  <li><b>تدوير وعكس</b>: من <b class="ui">Properties</b> أو قايمة <b class="ui">Transform</b>.</li>
+</ul>
+<figure><img src="img/moved.webp" alt="عنصر اتحرك واتنسخ" loading="lazy"><figcaption>سهم الشمال اتحرك واتنسخ بـ Ctrl+سحب</figcaption></figure>
+<p>التعديلات بتفضل طبقة لحد ما تكتبها في الملف: <b class="ui">Apply</b> (أو <b class="ui">Layer ← Write page element edits into PDF</b>). <b class="ui">Undo PDF</b> بيرجّع آخر كتابة.</p>
+
+<h2 id="text">10. تعديل النصوص</h2>
+<a class="video" href="https://a7medmonir7.github.io/pdfzero-licenses/#tutorials">▶ فيديو: تعديل النصوص</a>
+<h3>بحث واستبدال (Edit Text Mode)</h3>
+<ol>
+  <li>من درج <b class="ui">Documents</b> شغّل <b class="ui">Edit Text Mode</b>.</li>
+  <li>اكتب الكلمة في <b class="ui">Search text</b> والجديدة في <b class="ui">Replace text</b>، ولو عايز غيّر <b class="ui">Font size</b>.</li>
+  <li><b class="ui">Replace All in Current PDF</b>، أو <b class="ui">Batch Search</b> عشان كل الملفات المفتوحة.</li>
+</ol>
+<p>الاستبدال بيحافظ على الخط الأصلي لو موجود على الجهاز (خطوط ويندوز وخطوط AutoCAD المتثبتة)، وبيعرض عدد المرات أو «مش موجود».</p>
+<figure><img src="img/edit-text.webp" alt="Edit Text Mode" loading="lazy"><figcaption>KITCHEN اتغيرت لـ PANTRY في اللوحة</figcaption></figure>
+<h3>تعديل نص واحد</h3>
+<p>بعد Recognize، دبل كليك على أي نص عشان تغيّره مكانه.</p>
+
+<h2 id="layers">11. الطبقات والتحويل</h2>
+<p>كل حاجة بترسمها طبقة في لوحة <b class="ui">Layers</b>، متقسمة حسب النوع (حوائط، أبعاد، أشكال…).</p>
+<ul>
+  <li>إخفاء وقفل وشفافية لكل طبقة، وجروبات بأسماء (<b class="ui">+ Group</b>).</li>
+  <li><b class="ui">Layer ← Duplicate layer here</b> و <b class="ui">Copy layer to other PDFs…</b> لنسخ نفس الطبقة لملفات تانية.</li>
+  <li><b class="ui">Layer ← Merge visible (Apply)</b> بيكتب الطبقات الظاهرة في الـ PDF.</li>
+  <li>قايمة <b class="ui">Transform</b>: تدوير 90°، عكس أفقي ورأسي، ونسخة معكوسة، للطبقة أو للصفحة كلها.</li>
+  <li>لوحة <b class="ui">History</b>: كل خطوة عملتها، و <span class="keys"><kbd>Ctrl</kbd>+<kbd>Z</kbd> / <kbd>Ctrl</kbd>+<kbd>Y</kbd></span>.</li>
+  <li>لوحة <b class="ui">Redaction</b>: تغطية أجزاء من اللوحة قبل الإرسال.</li>
+</ul>
+
+<h2 id="raster">12. أدوات الصور والمناطق</h2>
+<p>للوحات الممسوحة ضوئياً (Scan) أو الصور:</p>
+<ul>
+  <li><b class="ui">Region</b> و <b class="ui">Smart selection</b> و <b class="ui">Magic wand</b>: تحديد منطقة، وبعدها Cut / Copy / Delete أو لصقها في مكان تاني.</li>
+  <li><b class="ui">Crop</b>: قص الصفحة.</li>
+  <li><b class="ui">Brush</b> و <b class="ui">Eraser</b> و <b class="ui">Gradient</b>.</li>
+  <li><b class="ui">Clone stamp</b> (<kbd>S</kbd>) و <b class="ui">Spot Healing</b> (<kbd>J</kbd>): لإزالة كتابة أو بقع.</li>
+  <li><b class="ui">Layer ← Make PDF images on this page editable</b>: الصور اللي جوه الـ PDF تبقى قابلة للتعديل.</li>
+</ul>
+
+<h2 id="stamp">13. Excel Stamp و Stamped Mode</h2>
+<a class="video" href="https://a7medmonir7.github.io/pdfzero-licenses/#tutorials">▶ فيديو: Excel Stamp</a>
+<h3>Excel Stamp Mode</h3>
+<p>بيختم بيانات من ملف Excel على كل لوحة: اسم المالك، رقم القطعة، الزون… لكل فيلا أو وحدة.</p>
+<ol>
+  <li>من درج <b class="ui">Documents</b> شغّل <b class="ui">Excel Stamp Mode</b>.</li>
+  <li>اختار ملف Excel، والشيت (<b class="ui">Excel sheet</b>)، وعمود المفتاح (<b class="ui">Key column</b>) زي رقم الفيلا.</li>
+  <li>لكل خانة: العمود، ومكانها على اللوحة (X / Y أو اضغط على اللوحة)، والخط والحجم واللون و Bold / Italic.</li>
+  <li>في درج <b class="ui">BATCH EXPORT</b> اكتب المفاتيح في <b class="ui">Batch list</b> (سطر لكل فيلا).</li>
+  <li><b class="ui">Batch ← Export selected…</b> بيطلّع PDF لكل سطر بالبيانات بتاعته.</li>
+</ol>
+<p>أي ملف Excel وأي عمود، والتواريخ بتتقري صح.</p>
+<figure><img src="img/stamp-fields.webp" alt="خانات Excel Stamp" loading="lazy"><figcaption>خانات الختم: عمود Excel ومكانه وخطه</figcaption></figure>
+<figure><img src="img/stamp-result.webp" alt="نتيجة الختم" loading="lazy"><figcaption>رقم الفيلا V205 في Batch list، وبعدها Export selected</figcaption></figure>
+<h3>Stamped Mode</h3>
+<p>بيكتب الطبقات (ختم، نص، لوجو) مباشرة جوه كل الملفات المختارة ويحفظها في مكانها (<b class="ui">Overwrites files in-place</b>)، بدل ما يطلّع نسخ جديدة.</p>
+
+<h2 id="batch">14. Batch Export والواتر مارك</h2>
+<a class="video" href="https://a7medmonir7.github.io/pdfzero-licenses/#tutorials">▶ فيديو: Batch Export</a>
+<ol>
+  <li>في درج <b class="ui">Documents</b> علّم الملفات (<b class="ui">Check All</b> أو واحد واحد)، وتقدر تدوّر بالاسم (<b class="ui">Contains / Exact Match</b>).</li>
+  <li>افتح درج <b class="ui">BATCH EXPORT</b> من الحافة اليمين (أو <b class="ui">View ← Show batch export</b>).</li>
+  <li>اختار فولدر الحفظ وقالب المسار، واسم الملف، وإضافة زي <code>-REV01</code> في <b class="ui">File suffix</b>.</li>
+  <li><b class="ui">Batch list</b>: كل سطر بيعمل نسخة من كل ملف في فولدر لوحده (<code>{list}</code> في المسار).</li>
+  <li><b class="ui">Batch ← Export selected…</b>.</li>
+</ol>
+<figure><img src="img/batch-drawer.webp" alt="درج Batch Export" loading="lazy"><figcaption>درج BATCH EXPORT</figcaption></figure>
+<h3>الواتر مارك</h3>
+<p>من لوحة <b class="ui">Settings</b>: نص الواتر مارك، الخط والحجم واللون و Bold / Italic / Underline، المكان، الشفافية، السكيل، الدوران، <b class="ui">Tiled</b> للتكرار، و <b class="ui">Page range</b> (مثلاً 1-5 أو even). لو Batch list مليانة، الواتر مارك بيطبع سطر كل نسخة (<b class="ui">BATCH TEXT LINKED</b>). الواتر مارك بيتحرق في الملفات المصدّرة بس، والأصل مابيتغيرش.</p>
+<p><b class="ui">Batch ← Global settings…</b>: إعدادات التصدير العامة.</p>
+
+<h2 id="plot">15. الطباعة والشيتات</h2>
+<a class="video" href="https://a7medmonir7.github.io/pdfzero-licenses/#tutorials">▶ فيديو: الطباعة</a>
+<p><b class="ui">File ← Plot / Print PDF…</b>:</p>
+<ul>
+  <li><b class="ui">Paper size</b> (A4 لحد A0) و <b class="ui">Orientation</b>.</li>
+  <li><b class="ui">Scale</b>: <b class="ui">Fit to paper</b> (ملاءمة الورق)، أو <b class="ui">True size 1:1</b> (المقاس الحقيقي: لوحة مرسومة على A3 بسكيل 1:75 تطلع على A3 بنفس السكيل)، أو <b class="ui">Custom %</b>.</li>
+  <li><b class="ui">Margin</b> و <b class="ui">Copies</b> و <b class="ui">Pages</b> (فاضي = كل الصفحات، أو 1-3, 5).</li>
+  <li><b class="ui">Save Plot PDF…</b> بيعمل ملف جاهز للطباعة بالمقاس الحقيقي ويفتحه tab جديدة.</li>
+</ul>
+<figure><img src="img/plot-dialog.webp" alt="نافذة Plot" loading="lazy"><figcaption>Plot / Print على ورق A3</figcaption></figure>
+<h3>Grid canvas والشيتات</h3>
+<p><b class="ui">File ← New Project…</b> (<span class="keys"><kbd>Ctrl</kbd>+<kbd>N</kbd></span>) ← <b class="ui">Grid canvas</b>: مساحة رسم كبيرة بشبكة وسكيل. من تبويب <b class="ui">Sheets</b> بتحدد إطارات الشيتات على الكانفس، وتسميها وتطبعها كلها مرة واحدة. أو اختار ورقة فاضية بمقاس A4 لـ A0 أو مقاس مخصوص.</p>
+
+<h2 id="pages">16. دمج وتقسيم الصفحات</h2>
+<ul>
+  <li><b class="ui">File ← Merge PDFs…</b>: دمج كذا ملف في ملف واحد.</li>
+  <li><b class="ui">File ← Split PDF…</b>: ملف لكل صفحة.</li>
+  <li><b class="ui">File ← Extract Pages…</b>: صفحات مختارة في ملف جديد.</li>
+  <li><b class="ui">File ← Export PDF…</b>: نسخة PDF من اللي على الشاشة.</li>
+</ul>
+
+<h2 id="save">17. الحفظ والنسخ الاحتياطية</h2>
+<ul>
+  <li><b>الملف الأصلي مابيتغيرش</b> غير لما تضغط <b class="ui">Save</b> (<span class="keys"><kbd>Ctrl</kbd>+<kbd>S</kbd></span>) أو <b class="ui">Save As…</b> (<span class="keys"><kbd>Ctrl</kbd>+<kbd>Shift</kbd>+<kbd>S</kbd></span>). النقطة الحمرا على الـ tab معناها فيه تعديل ماتحفظش.</li>
+  <li>الطبقات بتتحفظ جوه الـ PDF، فلما تفتحه تاني بتلاقيها زي ما هي وتقدر تعدّلها.</li>
+  <li>قبل أي كتابة فوق الملف، آخر 3 نسخ بتتحفظ في فولدر الـ backup: <b class="ui">File ← Open backups folder</b>.</li>
+  <li><b>حفظ تلقائي</b>: كل دقيقتين نسخة من الشغل اللي ماتحفظش. لو البرنامج قفل فجأة، أول ما تفتحه بيعرض عليك ترجّع الشغل.</li>
+</ul>
+
+<h2 id="ai">18. مساعد الذكاء الاصطناعي (اختياري)</h2>
+<p>زرار <b class="ui">✦ AI</b> (<span class="keys"><kbd>Ctrl</kbd>+<kbd>K</kbd></span>) بيفتح مساعد بيفهم اللوحة ويساعدك في الأسئلة والتعديلات. بيشتغل بمفتاح API <b>بتاعك</b> من Anthropic أو OpenAI، متخزّن مشفّر على جهازك. لما تستخدمه، النص وصور الصفحات اللي بتبعتها بتروح للشركة دي حسب شروطها، ومفيش حاجة بتتبعت غير لما تستخدمه. التفاصيل في <a href="../privacy.html">سياسة الخصوصية</a>.</p>
+
+<h2 id="keys">19. اختصارات الكيبورد</h2>
+<table>
+  <tr><th>الاختصار</th><th>الوظيفة</th></tr>
+  <tr><td><span class="keys"><kbd>Ctrl</kbd>+<kbd>O</kbd></span></td><td>فتح ملفات</td></tr>
+  <tr><td><span class="keys"><kbd>Ctrl</kbd>+<kbd>N</kbd></span></td><td>مشروع جديد (Grid canvas أو ورقة فاضية)</td></tr>
+  <tr><td><span class="keys"><kbd>Ctrl</kbd>+<kbd>S</kbd> / <kbd>Ctrl</kbd>+<kbd>Shift</kbd>+<kbd>S</kbd></span></td><td>حفظ / حفظ باسم</td></tr>
+  <tr><td><span class="keys"><kbd>Ctrl</kbd>+<kbd>W</kbd></span></td><td>قفل الـ tab</td></tr>
+  <tr><td><span class="keys"><kbd>Ctrl</kbd>+<kbd>Z</kbd> / <kbd>Ctrl</kbd>+<kbd>Y</kbd></span></td><td>تراجع / إعادة</td></tr>
+  <tr><td><span class="keys"><kbd>Ctrl</kbd>+<kbd>D</kbd></span></td><td>نسخة من العنصر المختار</td></tr>
+  <tr><td><span class="keys"><kbd>Ctrl</kbd>+سحب</span></td><td>نسخ العنصر وانت بتسحبه</td></tr>
+  <tr><td><kbd>Delete</kbd></td><td>مسح المختار</td></tr>
+  <tr><td><kbd>Esc</kbd></td><td>إلغاء التحديد أو الأمر</td></tr>
+  <tr><td><kbd>Enter</kbd> / دبل كليك</td><td>إنهاء حائط أو غرفة أو خط متعدد</td></tr>
+  <tr><td><kbd>Shift</kbd></td><td>رسم أفقي/رأسي، أو إضافة للتحديد</td></tr>
+  <tr><td><span class="keys"><kbd>F3</kbd> / <kbd>F7</kbd> / <kbd>F8</kbd></span></td><td>السناب / الشبكة / ORTHO</td></tr>
+  <tr><td><span class="keys"><kbd>Ctrl</kbd>+<kbd>+</kbd> / <kbd>Ctrl</kbd>+<kbd>-</kbd> / <kbd>Ctrl</kbd>+<kbd>0</kbd></span></td><td>تكبير / تصغير / الحجم الطبيعي</td></tr>
+  <tr><td><span class="keys"><kbd>Ctrl</kbd>+<kbd>A</kbd> / <kbd>Ctrl</kbd>+<kbd>C</kbd> / <kbd>Ctrl</kbd>+<kbd>X</kbd> / <kbd>Ctrl</kbd>+<kbd>V</kbd></span></td><td>تحديد الكل، نسخ، قص، لصق (للمناطق والصور)</td></tr>
+  <tr><td><span class="keys"><kbd>S</kbd> / <kbd>J</kbd></span></td><td>Clone stamp / Spot Healing</td></tr>
+  <tr><td><span class="keys"><kbd>Ctrl</kbd>+<kbd>K</kbd></span></td><td>مساعد الذكاء الاصطناعي</td></tr>
+</table>
+
+<h2 id="help">20. مشاكل وحلول</h2>
+<table>
+  <tr><th>المشكلة</th><th>الحل</th></tr>
+  <tr><td>المقاسات مش مظبوطة</td><td>راجع <b class="ui">Scale</b> و <b class="ui">Units</b> في الشريط اللي تحت، لازم يكونوا زي سكيل اللوحة.</td></tr>
+  <tr><td>مش قادر أمسك عنصر في الـ PDF</td><td>اعمل <b class="ui">Layer ← Recognize PDF elements</b> الأول، واختار أداة <b class="ui">Pointer</b>.</td></tr>
+  <tr><td>ملف DWG مش بيفتح</td><td>سطّب <b class="ui">ODA File Converter</b> (مجاني) أو AutoCAD، وجرّب تاني.</td></tr>
+  <tr><td>النص بيطلع بخط مختلف</td><td>الخط الأصلي مش متسطّب على الجهاز. سطّبه (أو خطوط AutoCAD) وافتح الملف تاني.</td></tr>
+  <tr><td>البرنامج قفل فجأة</td><td>افتحه تاني واختار ترجيع الشغل. الملف الأصلي سليم.</td></tr>
+  <tr><td>عدّلت وعايز النسخة القديمة</td><td><b class="ui">File ← Open backups folder</b>: آخر 3 نسخ.</td></tr>
+  <tr><td>البرنامج بطيء على لوحة كبيرة</td><td>اقفل الـ tabs اللي مش محتاجها، وافتح الـ DWG بالطبقات اللي محتاجها بس.</td></tr>
+</table>
+<p>لأي مشكلة تانية: <b class="ui">Help ← Report a problem…</b> بيعمل ملف zip على الـ Desktop فيه سجل البرنامج ومعلومات الجهاز (من غير رسوماتك ولا مفاتيحك). ابعته لنا مع وصف قصير على <a href="mailto:a7medmonir2022@gmail.com">a7medmonir2022@gmail.com</a>.</p>
+
+<footer>PDF Zero Pro · دليل الاستخدام · فيديوهات تعليمية على <a href="https://a7medmonir7.github.io/pdfzero-licenses/#tutorials">موقع البرنامج</a></footer>
+</main>
+</body>
+</html>
