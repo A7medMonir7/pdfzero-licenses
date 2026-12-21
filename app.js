@@ -81,7 +81,7 @@ const EN = {
   plan_trial_1: 'All features', plan_trial_2: 'No card or key needed', plan_trial_3: 'A subscription is needed afterwards',
   plan_pro_t: 'Full subscription', plan_best: 'Most popular',
   plan_pro_1: 'All features, no limits', plan_pro_2: 'Free updates while subscribed', plan_pro_3: 'Works on 2 devices (desktop and laptop)', plan_offer: 'Launch offer: $99 for the first year, first 50 subscribers', plan_egypt: 'In Egypt? Message us on WhatsApp for a price in EGP.', plan_pro_4: 'Support by email and WhatsApp',
-  download_title: 'Ready to start?', download_sub: 'Version 1.0.2 · Windows 10 & 11 (64-bit) · about 300 MB',
+  download_title: 'Ready to start?', download_sub: 'Version 1.0.3 · Windows 10 & 11 (64-bit) · about 300 MB',
   download_btn: 'Download the free trial', manual_btn: 'User manual (PDF)',
   dl_step1: 'Install the app. If Windows shows a blue screen, choose More info, then Run anyway.',
   dl_step2: 'The trial lasts 14 days from first launch. Then the activation window shows your Device ID.',
