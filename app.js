@@ -93,6 +93,7 @@ const EN = {
   faq4_q: 'Does it work on more than one computer?', faq4_a: 'Yes, a subscription covers two devices (for example a desktop and a laptop). Send us both device codes from the activation screen and you get a key for each.',
   faq5_q: 'What happens when the subscription ends?', faq5_a: 'The app locks until you renew, and your files stay as they are. Renewing gives you a new key.',
   faq7_q: 'Can I make it the app that opens my PDF files?', faq7_a: 'Yes. Help → Set as default app opens the Windows Default apps page, where you pick PDF Zero Pro for PDF, images and DWG. Or right-click a file → Open with → Choose another app → PDF Zero Pro → Always.',
+  faq8_q: 'Windows says "Smart App Control blocked an app" and will not install it. What do I do?', faq8_a: 'Smart App Control in Windows 11 blocks any new app that is not signed with a certificate, however safe it is. Open Windows Security → App & browser control → Smart App Control settings, choose Off, then run the installer again (if the blue screen appears, choose More info, then Run anyway). Note: on most Windows 11 versions, Smart App Control cannot be turned back on without reinstalling Windows. Microsoft Defender keeps protecting the PC.',
   faq6_q: 'Windows says "Windows protected your PC". What do I do?', faq6_a: 'This shows for new apps. Click More info, then Run anyway, and the installation continues.',
   contact_title: 'Get in touch', contact_sub: 'To subscribe, ask a question or request an activation key.',
   contact_wa: 'WhatsApp', contact_email: 'Send an email',
