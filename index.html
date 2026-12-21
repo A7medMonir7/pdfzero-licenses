@@ -3,101 +3,146 @@
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
-<title>PDF Zero Pro — برنامج رسم تنفيذي على PDF</title>
-<meta name="description" content="PDF Zero Pro — حوائط، أبواب وشبابيك، أبعاد، غرف، طباعة وشيتات فوق ملفات PDF وDWG بمقاسات حقيقية.">
+<title>PDF Zero Pro — برنامج رسم تنفيذي على PDF وDWG</title>
+<meta name="description" content="PDF Zero Pro: ارسم حوائط وأبواب وأبعاد فوق ملفات PDF وDWG بمقاسات حقيقية، عدّل النصوص، اختم بيانات من Excel، وصدّر مئات اللوحات في دفعة واحدة. تجربة مجانية 7 أيام.">
+<meta name="theme-color" content="#0f1013">
 <link rel="icon" href="assets/favicon.svg" type="image/svg+xml">
-<link rel="stylesheet" href="styles.css">
+<meta property="og:type" content="website">
+<meta property="og:title" content="PDF Zero Pro — ارسم فوق الـPDF كأنه ملف CAD">
+<meta property="og:description" content="حوائط وأبواب وأبعاد بمقاسات حقيقية فوق PDF وDWG، ختم بيانات من Excel، وتصدير جماعي. تجربة مجانية 7 أيام.">
+<meta property="og:image" content="https://a7medmonir7.github.io/pdfzero-licenses/assets/og-image.jpg">
+<meta property="og:url" content="https://a7medmonir7.github.io/pdfzero-licenses/">
+<meta name="twitter:card" content="summary_large_image">
+<link rel="preload" href="assets/fonts/ibm-plex-sans-arabic-arabic-400-normal.woff2" as="font" type="font/woff2" crossorigin>
+<link rel="stylesheet" href="styles.css?v=1.0.3">
+<script type="application/ld+json">
+{"@context":"https://schema.org","@type":"SoftwareApplication","name":"PDF Zero Pro","softwareVersion":"1.0.1",
+ "operatingSystem":"Windows 10, Windows 11","applicationCategory":"DesignApplication",
+ "offers":{"@type":"Offer","price":"15","priceCurrency":"USD"},
+ "description":"Shop-drawing software for PDF and DWG files: walls, doors, dimensions at true scale, text editing, Excel stamping and batch export."}
+</script>
 </head>
 <body>
+<a class="skip" href="#features" data-i18n="skip">تخطَّ إلى المحتوى</a>
 
 <header class="topbar" id="topbar">
   <div class="wrap nav">
-    <a class="brand" href="#top">
+    <a class="brand" href="#top" aria-label="PDF Zero Pro">
       <svg class="logo" viewBox="0 0 24 24" aria-hidden="true"><rect x="3" y="3" width="18" height="18" rx="4" fill="none" stroke="currentColor" stroke-width="2"/><path d="M7 16 L11 8 L15 14 L17 11" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/></svg>
       <span>PDF ZERO PRO</span>
     </a>
-    <nav class="links">
-      <a href="#features" data-i18n="nav_features"></a>
-      <a href="#workflow" data-i18n="nav_workflow"></a>
-      <a href="#screens" data-i18n="nav_screens"></a>
-      <a href="#pricing" data-i18n="nav_pricing"></a>
-      <a href="#faq" data-i18n="nav_faq"></a>
+    <nav class="links" id="navLinks">
+      <a href="#features" data-i18n="nav_features">المميزات</a>
+      <a href="#new" data-i18n="nav_new">الجديد</a>
+      <a href="#screens" data-i18n="nav_screens">الصور</a>
+      <a href="#pricing" data-i18n="nav_pricing">الأسعار</a>
+      <a href="#faq" data-i18n="nav_faq">الأسئلة</a>
     </nav>
     <div class="nav-actions">
-      <button class="lang" id="langToggle" type="button" aria-label="Language">EN</button>
-      <a class="btn primary sm" href="https://github.com/A7medMonir7/pdfzero-licenses/releases/download/v0.1.1/PDF-Zero-Pro-Setup-0.1.1.exe" data-i18n="cta_trial"></a>
+      <button class="lang" id="langToggle" type="button" aria-label="Switch to English">EN</button>
+      <a class="btn primary sm" href="https://github.com/A7medMonir7/pdfzero-licenses/releases/download/v1.0.1/PDF-Zero-Pro-Setup-1.0.1.exe" data-i18n="cta_trial">جرّب مجانًا 7 أيام</a>
+      <button class="menu-btn" id="menuBtn" type="button" aria-label="القائمة" aria-expanded="false" aria-controls="navLinks"><span></span><span></span><span></span></button>
     </div>
   </div>
 </header>
 
+<main>
 <section class="hero" id="top">
   <div class="grid-bg" aria-hidden="true"></div>
   <div class="wrap hero-inner">
     <div class="hero-copy reveal">
-      <span class="pill"><span class="pulse"></span><span data-i18n="hero_pill"></span></span>
-      <h1 data-i18n="hero_title"></h1>
-      <p class="lead" data-i18n="hero_lead"></p>
+      <a class="pill" href="#new"><span class="pulse"></span><span data-i18n="hero_pill">الإصدار 1.0.1 — يفتح PDF والكاد والصور بدبل كليك</span></a>
+      <h1 data-i18n="hero_title">ارسم فوق الـPDF كأنه ملف CAD</h1>
+      <p class="lead" data-i18n="hero_lead">حوائط وأبواب وشبابيك وأبعاد وغرف فوق ملفات PDF وDWG، بمقاسات حقيقية بالمليمتر وسكيل الرسم. عدّل النصوص، اختم بيانات من Excel، وصدّر مئات اللوحات في دفعة واحدة.</p>
       <div class="cta">
-        <a class="btn primary" href="https://github.com/A7medMonir7/pdfzero-licenses/releases/download/v0.1.1/PDF-Zero-Pro-Setup-0.1.1.exe" data-i18n="cta_trial"></a>
-        <a class="btn ghost" href="#pricing" data-i18n="cta_pricing"></a>
+        <a class="btn primary" href="https://github.com/A7medMonir7/pdfzero-licenses/releases/download/v1.0.1/PDF-Zero-Pro-Setup-1.0.1.exe">
+          <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 4v11M7 10l5 5 5-5M5 20h14"/></svg>
+          <span data-i18n="cta_trial">جرّب مجانًا 7 أيام</span>
+        </a>
+        <a class="btn ghost" href="#pricing" data-i18n="cta_pricing">شوف الأسعار</a>
       </div>
       <ul class="trust">
-        <li data-i18n="trust_1"></li>
-        <li data-i18n="trust_2"></li>
-        <li data-i18n="trust_3"></li>
+        <li data-i18n="trust_1">من غير بطاقة</li>
+        <li data-i18n="trust_2">يشتغل أوفلاين</li>
+        <li data-i18n="trust_3">ويندوز 10 و11</li>
       </ul>
     </div>
     <div class="hero-visual reveal">
       <div class="browser">
-        <div class="browser-bar"><span></span><span></span><span></span><em>PDF Zero Pro</em></div>
-        <img src="assets/screens/01-home.png" alt="PDF Zero Pro interface" loading="eager">
+        <div class="browser-bar"><span></span><span></span><span></span><em>PDF Zero Pro 1.0.1</em></div>
+        <img src="assets/screens/11-plan.webp" width="1500" height="950" alt="واجهة PDF Zero Pro وفيها لوحة معمارية مفتوحة" data-i18n-alt="alt_hero" fetchpriority="high">
       </div>
-      <div class="float f-a"><strong>3.5 m</strong><span data-i18n="float_wall"></span></div>
-      <div class="float f-b"><strong>1 : 50</strong><span data-i18n="float_scale"></span></div>
+      <div class="float f-a"><strong>3500 mm</strong><span data-i18n="float_wall">طول الحائط</span></div>
+      <div class="float f-b"><strong>1 : 50</strong><span data-i18n="float_scale">سكيل الرسم</span></div>
     </div>
   </div>
 </section>
 
-<section class="strip">
+<section class="strip" aria-label="Facts">
   <div class="wrap strip-inner">
-    <div><strong data-i18n="stat1_n"></strong><span data-i18n="stat1_l"></span></div>
-    <div><strong data-i18n="stat2_n"></strong><span data-i18n="stat2_l"></span></div>
-    <div><strong data-i18n="stat3_n"></strong><span data-i18n="stat3_l"></span></div>
-    <div><strong data-i18n="stat4_n"></strong><span data-i18n="stat4_l"></span></div>
+    <div><strong>PDF · DWG · DXF</strong><span data-i18n="stat1_l">الملفات اللي بيفتحها</span></div>
+    <div><strong>mm</strong><span data-i18n="stat2_l">مقاسات حقيقية بسكيل الرسم</span></div>
+    <div><strong data-i18n="stat3_n">أوفلاين</strong><span data-i18n="stat3_l">ملفاتك ما بتخرجش من جهازك</span></div>
+    <div><strong data-i18n="stat4_n">عربي · EN</strong><span data-i18n="stat4_l">نصوص عربي وإنجليزي</span></div>
   </div>
 </section>
 
 <section class="section" id="features">
   <div class="wrap">
     <div class="head reveal">
-      <span class="eyebrow" data-i18n="features_eyebrow"></span>
-      <h2 data-i18n="features_title"></h2>
-      <p class="sub" data-i18n="features_sub"></p>
+      <span class="eyebrow" data-i18n="features_eyebrow">المميزات</span>
+      <h2 data-i18n="features_title">مصمم لشغل الشوب دروينج، مش مجرد محرر PDF</h2>
+      <p class="sub" data-i18n="features_sub">أدوات بتفكر زي برامج الـCAD، بس شغالة فوق الملف اللي إنت أصلًا مستلمه.</p>
     </div>
     <div class="grid">
       <article class="card reveal">
-        <div class="ico"><svg viewBox="0 0 24 24"><path d="M4 20V8l8-4 8 4v12M9 20v-6h6v6"/></svg></div>
-        <h3 data-i18n="f1_t"></h3><p data-i18n="f1_d"></p>
+        <div class="ico"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M3 20h18M5 20V9h4v11M15 20V5h4v15M9 13h6"/></svg></div>
+        <h3 data-i18n="f1_t">حوائط بسمك حقيقي</h3><p data-i18n="f1_d">سمك بالمليمتر، تعبئة وهاتش، حوائط مستقيمة ومقوسة، والحوائط المتصلة بتتمدد مع بعض.</p>
       </article>
       <article class="card reveal">
-        <div class="ico"><svg viewBox="0 0 24 24"><rect x="4" y="4" width="16" height="16" rx="2"/><path d="M9 20v-6h6v6M4 12h16"/></svg></div>
-        <h3 data-i18n="f2_t"></h3><p data-i18n="f2_d"></p>
+        <div class="ico"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M4 20h16M6 20V6M6 6a12 12 0 0 1 12 12"/></svg></div>
+        <h3 data-i18n="f2_t">أبواب وشبابيك على الحائط</h3><p data-i18n="f2_d">بتتركب على الحائط مع معاينة قبل التثبيت، ومكتبة جاهزة بتفاصيلها.</p>
       </article>
       <article class="card reveal">
-        <div class="ico"><svg viewBox="0 0 24 24"><path d="M4 7h16M4 7l3-3M4 7l3 3M20 7l-3-3M20 7l-3 3M4 17h16"/></svg></div>
-        <h3 data-i18n="f3_t"></h3><p data-i18n="f3_d"></p>
+        <div class="ico"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M4 8h16M4 8l3-3M4 8l3 3M20 8l-3-3M20 8l-3 3M4 4v8M20 4v8M4 17h16"/></svg></div>
+        <h3 data-i18n="f3_t">أبعاد وسناب CAD</h3><p data-i18n="f3_d">Linear وAngle وRadius وArea، مع سناب END وMID وINT وCEN وORTHO وPOLAR على هندسة الـPDF.</p>
       </article>
       <article class="card reveal">
-        <div class="ico"><svg viewBox="0 0 24 24"><circle cx="12" cy="12" r="3"/><path d="M12 3v4M12 17v4M3 12h4M17 12h4"/></svg></div>
-        <h3 data-i18n="f4_t"></h3><p data-i18n="f4_d"></p>
+        <div class="ico"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M7 3h7l5 5v13H7zM14 3v5h5M10 13h6M10 17h4"/></svg></div>
+        <h3 data-i18n="f4_t">افتح DWG وDXF</h3><p data-i18n="f4_d">افتح الموديل أو الشيت أو View معين من ملف الكاد، بألوانه وطبقاته وسكيله الحقيقي.</p>
       </article>
       <article class="card reveal">
-        <div class="ico"><svg viewBox="0 0 24 24"><rect x="3" y="3" width="18" height="18" rx="2"/><path d="M3 9h18M9 3v18"/></svg></div>
-        <h3 data-i18n="f5_t"></h3><p data-i18n="f5_d"></p>
+        <div class="ico"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M4 4h6v6H4zM14 14h6v6h-6zM10 7h4a3 3 0 0 1 3 3v4"/></svg></div>
+        <h3 data-i18n="f5_t">عدّل خطوط الـPDF نفسها</h3><p data-i18n="f5_d">البرنامج بيتعرّف على عناصر اللوحة، فتقدر تمسك أي خط أو بلوك أو هاتش وتحرّكه أو تمسحه أو تغيّر شكله.</p>
       </article>
       <article class="card reveal">
-        <div class="ico"><svg viewBox="0 0 24 24"><path d="M4 6h16M4 12h16M4 18h16"/><circle cx="8" cy="6" r="1.5"/><circle cx="16" cy="12" r="1.5"/><circle cx="10" cy="18" r="1.5"/></svg></div>
-        <h3 data-i18n="f6_t"></h3><p data-i18n="f6_d"></p>
+        <div class="ico"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M6 9V3h12v6M6 18H4v-7h16v7h-2M6 14h12v7H6z"/></svg></div>
+        <h3 data-i18n="f6_t">شيتات وطباعة بالمقاس</h3><p data-i18n="f6_d">Grid Canvas من غير حدود، شيتات بمقاس الورق الحقيقي، وطباعة كل شيت لوحده أو كلهم مرة واحدة.</p>
+      </article>
+    </div>
+  </div>
+</section>
+
+<section class="section alt" id="open-any">
+  <div class="wrap">
+    <div class="head reveal">
+      <span class="eyebrow" data-i18n="oa_eyebrow">برنامج واحد لكل ملفاتك</span>
+      <h2 data-i18n="oa_title">خليه البرنامج الأساسي لـ PDF والكاد والصور</h2>
+      <p class="sub" data-i18n="oa_sub">دبل كليك على أي ملف من دول، ويتفتح في PDF Zero Pro على طول.</p>
+    </div>
+    <ul class="types reveal" aria-label="File types"><li>PDF</li><li>DWG</li><li>DXF</li><li>PNG</li><li>JPG</li><li>TIFF</li><li>BMP</li><li>WebP</li></ul>
+    <div class="grid">
+      <article class="card reveal">
+        <div class="ico"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M4 4h16v16H4zM4 9h16M9 9v11"/></svg></div>
+        <h3 data-i18n="oa1_t">نافذة واحدة، tabs كتير</h3><p data-i18n="oa1_d">أي ملف تفتحه والبرنامج شغال بيتفتح tab جديدة، من غير ما تتفتح نسخة تانية من البرنامج.</p>
+      </article>
+      <article class="card reveal">
+        <div class="ico"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M6 3h9l4 4v14H6zM9 12h7M9 16h7"/></svg></div>
+        <h3 data-i18n="oa2_t">PDF فيه كذا لوحة</h3><p data-i18n="oa2_d">تختار: كل الصفحات في tab واحدة، أو كل صفحة في tab لوحدها. الملف الأصلي مابيتلمسش.</p>
+      </article>
+      <article class="card reveal">
+        <div class="ico"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M5 12l4 4 10-10"/></svg></div>
+        <h3 data-i18n="oa3_t">خليه الأساسي في خطوتين</h3><p data-i18n="oa3_d">من Help اختار Set as default app، أو كليك يمين على الملف ثم Open with ثم Always.</p>
       </article>
     </div>
   </div>
@@ -106,54 +151,96 @@
 <section class="section" id="pro">
   <div class="wrap">
     <div class="head reveal">
-      <span class="eyebrow" data-i18n="pro_eyebrow"></span>
-      <h2 data-i18n="pro_title"></h2>
-      <p class="sub" data-i18n="pro_sub"></p>
+      <span class="eyebrow" data-i18n="pro_eyebrow">الميزات الأقوى</span>
+      <h2 data-i18n="pro_title">اللي بيوفّر عليك أيام شغل</h2>
+      <p class="sub" data-i18n="pro_sub">تعديل نصوص الملف، ختم بيانات من Excel على كل لوحة، وتصدير مئات اللوحات في دفعة واحدة.</p>
     </div>
 
     <div class="pro-row reveal">
       <div class="pro-text">
-        <span class="pro-tag" data-i18n="pro1_tag"></span>
-        <h3 data-i18n="pro1_t"></h3>
-        <p data-i18n="pro1_d"></p>
+        <span class="pro-tag" data-i18n="pro1_tag">تعديل النص</span>
+        <h3 data-i18n="pro1_t">عدّل النص جوه الـPDF مباشرة</h3>
+        <p data-i18n="pro1_d">اضغط على أي نص في الصفحة وعدّله. البرنامج بيطابق الخط الأصلي والحجم واللون، ولو الخط مش موجود بيستخدم أقرب خط.</p>
         <ul class="checks">
-          <li data-i18n="pro1_b1"></li>
-          <li data-i18n="pro1_b2"></li>
-          <li data-i18n="pro1_b3"></li>
+          <li data-i18n="pro1_b1">بحث واستبدال في ملف واحد أو في كل الملفات المحددة</li>
+          <li data-i18n="pro1_b2">تحريك النص وتغيير حجمه ولونه</li>
+          <li data-i18n="pro1_b3">Undo PDF بيرجّع الملف الأصلي لو غلطت</li>
         </ul>
       </div>
-      <figure class="pro-shot" data-full="assets/screens/10-edittext-mode.png"><img src="assets/screens/10-edittext-mode.png" alt="Edit text mode" loading="lazy"><figcaption data-i18n="pro1_cap"></figcaption></figure>
+      <figure class="pro-shot" data-full="assets/screens/10-edittext-mode.webp"><img src="assets/screens/10-edittext-mode.webp" width="1600" height="1000" alt="وضع تعديل النص" loading="lazy"><figcaption data-i18n="pro1_cap">وضع تعديل النص: النصوص بتتظلل، والبحث والاستبدال جنب الصفحة</figcaption></figure>
     </div>
 
     <div class="pro-row flip reveal">
       <div class="pro-text">
-        <span class="pro-tag" data-i18n="pro2_tag"></span>
-        <h3 data-i18n="pro2_t"></h3>
-        <p data-i18n="pro2_d"></p>
+        <span class="pro-tag" data-i18n="pro2_tag">جديد · Excel Stamp</span>
+        <h3 data-i18n="pro2_t">اختم بيانات كل لوحة من ملف Excel</h3>
+        <p data-i18n="pro2_d">اربط ملف Excel بتاعك، اختار عمود المفتاح (رقم الفيلا مثلًا) والأعمدة اللي عايزها، وحدّد مكان كل خانة على اللوحة. البرنامج بيكتب بيانات كل صف على اللوحة بتاعته.</p>
         <ul class="checks">
-          <li data-i18n="pro2_b1"></li>
-          <li data-i18n="pro2_b2"></li>
-          <li data-i18n="pro2_b3"></li>
+          <li data-i18n="pro2_b1">أي شيت، وأي عمود، وخانتين أو أكتر</li>
+          <li data-i18n="pro2_b2">حجم وخط ولون وBold وItalic لكل خانة</li>
+          <li data-i18n="pro2_b3">التواريخ بتتكتب تواريخ، ومع التصدير الجماعي كل لوحة بتاخد صفها</li>
         </ul>
       </div>
-      <div class="pro-icon-card">
-        <svg viewBox="0 0 24 24" aria-hidden="true"><rect x="3" y="4" width="18" height="16" rx="2"/><circle cx="9" cy="10" r="2"/><path d="M21 16l-5-5-8 8"/></svg>
-        <span data-i18n="pro2_cap"></span>
-      </div>
+      <figure class="pro-shot" data-full="assets/screens/12-excel-stamp.webp"><img src="assets/screens/12-excel-stamp.webp" width="1500" height="950" alt="Excel Stamp Mode" loading="lazy"><figcaption data-i18n="pro2_cap">Excel Stamp: اسم المالك ورقم القطعة والزون اتكتبوا من صف V205</figcaption></figure>
     </div>
 
     <div class="pro-row reveal">
       <div class="pro-text">
-        <span class="pro-tag" data-i18n="pro3_tag"></span>
-        <h3 data-i18n="pro3_t"></h3>
-        <p data-i18n="pro3_d"></p>
+        <span class="pro-tag" data-i18n="pro3_tag">تصدير جماعي</span>
+        <h3 data-i18n="pro3_t">صدّر مئات اللوحات في دفعة واحدة</h3>
+        <p data-i18n="pro3_d">حدّد الملفات، واختار التخصص أو القائمة، واضغط تصدير. كل ملف بيتحرق بالتعديلات ويتحط في الفولدر بتاعه أو في ZIP مرتب.</p>
         <ul class="checks">
-          <li data-i18n="pro3_b1"></li>
-          <li data-i18n="pro3_b2"></li>
-          <li data-i18n="pro3_b3"></li>
+          <li data-i18n="pro3_b1">تختار الفولدر وقالب المسار، وكل سطر في القائمة ياخد فولدر</li>
+          <li data-i18n="pro3_b2">تنظيم حسب التخصص أو القائمة، وبادئة ولاحقة لأسماء الملفات</li>
+          <li data-i18n="pro3_b3">Apply Overwrite لو عايز تكتب التعديلات في نفس الملفات</li>
         </ul>
       </div>
-      <figure class="pro-shot" data-full="assets/screens/09-batch.png"><img src="assets/screens/09-batch.png" alt="Batch export" loading="lazy"><figcaption data-i18n="pro3_cap"></figcaption></figure>
+      <figure class="pro-shot" data-full="assets/screens/09-batch.webp"><img src="assets/screens/09-batch.webp" width="1600" height="1000" alt="Batch export" loading="lazy"><figcaption data-i18n="pro3_cap">Batch Export: الملفات المحددة والتخصص والمسار قبل التصدير</figcaption></figure>
+    </div>
+  </div>
+</section>
+
+<section class="section alt" id="compare">
+  <div class="wrap narrow">
+    <div class="head reveal">
+      <span class="eyebrow" data-i18n="cmp_eyebrow">المقارنة</span>
+      <h2 data-i18n="cmp_title">ليه مش أي محرر PDF؟</h2>
+      <p class="sub" data-i18n="cmp_sub">محرر الـPDF العادي بيكتب ويعلّم. PDF Zero Pro بيرسم ويقيس زي برنامج الكاد.</p>
+    </div>
+    <div class="table-wrap reveal">
+      <table class="compare">
+        <thead><tr><th scope="col"></th><th scope="col" data-i18n="cmp_col1">محرر PDF عادي</th><th scope="col" class="us">PDF Zero Pro</th></tr></thead>
+        <tbody>
+          <tr><th scope="row" data-i18n="cmp_r1">حوائط وأبواب بسمك ومقاس حقيقي</th><td class="no">—</td><td class="yes">✓</td></tr>
+          <tr><th scope="row" data-i18n="cmp_r2">سناب على هندسة اللوحة (END · MID · INT)</th><td class="no">—</td><td class="yes">✓</td></tr>
+          <tr><th scope="row" data-i18n="cmp_r3">فتح DWG وDXF بالشيت والـViews</th><td class="no">—</td><td class="yes">✓</td></tr>
+          <tr><th scope="row" data-i18n="cmp_r4">تحريك ومسح خطوط اللوحة الأصلية</th><td class="no">—</td><td class="yes">✓</td></tr>
+          <tr><th scope="row" data-i18n="cmp_r5">ختم بيانات من Excel على كل لوحة</th><td class="no">—</td><td class="yes">✓</td></tr>
+          <tr><th scope="row" data-i18n="cmp_r6">تصدير مئات اللوحات بمسار فولدرات</th><td class="no">—</td><td class="yes">✓</td></tr>
+          <tr><th scope="row" data-i18n="cmp_r7">تعديل النص بنفس الخط</th><td class="part" data-i18n="cmp_some">أحيانًا</td><td class="yes">✓</td></tr>
+          <tr><th scope="row" data-i18n="cmp_r8">شغل أوفلاين وملفاتك على جهازك</th><td class="part" data-i18n="cmp_some">أحيانًا</td><td class="yes">✓</td></tr>
+        </tbody>
+      </table>
+    </div>
+  </div>
+</section>
+
+<section class="section" id="new">
+  <div class="wrap">
+    <div class="head reveal">
+      <span class="eyebrow" data-i18n="new_eyebrow">الإصدار 1.0.1</span>
+      <h2 data-i18n="new_title">الجديد في الإصدار ده</h2>
+    </div>
+    <div class="news">
+      <div class="new-item reveal"><h3 data-i18n="n7_t">افتح بدبل كليك</h3><p data-i18n="n7_d">PDF Zero Pro بيظهر في Open with ويقدر يبقى البرنامج الأساسي لـ PDF وDWG وDXF والصور.</p></div>
+      <div class="new-item reveal"><h3 data-i18n="n8_t">نافذة واحدة</h3><p data-i18n="n8_d">أي ملف تفتحه والبرنامج شغال بيتفتح tab جديدة في نفس النافذة.</p></div>
+      <div class="new-item reveal"><h3 data-i18n="n9_t">كل صفحة في tab</h3><p data-i18n="n9_d">PDF فيه كذا لوحة؟ افتحه كله في tab واحدة أو كل صفحة لوحدها، والأصل مابيتغيرش.</p></div>
+      <div class="new-item reveal"><h3 data-i18n="n1_t">استيراد DWG أسرع</h3><p data-i18n="n1_d">افتح الموديل أو الشيت أو View واحد، بخطوط متقطعة بمقاس الورق، وفي نص الوقت تقريبًا.</p></div>
+      <div class="new-item reveal"><h3 data-i18n="n2_t">Excel Stamp Mode</h3><p data-i18n="n2_d">أي ملف Excel، أي عمود مفتاح، وخانات بحجم وخط ولون مختلف، والتواريخ بتتقري صح.</p></div>
+      <div class="new-item reveal"><h3 data-i18n="n3_t">حفظ تلقائي واسترجاع</h3><p data-i18n="n3_d">كل دقيقتين نسخة من شغلك اللي ماتحفظش. لو البرنامج وقع، بيعرض عليك ترجّعه أول ما تفتحه.</p></div>
+      <div class="new-item reveal"><h3 data-i18n="n4_t">آخر الملفات والتحديثات</h3><p data-i18n="n4_d">آخر 8 ملفات في قايمة File، وCheck for updates من Help، والتحديث بينزل لوحده.</p></div>
+      <div class="new-item reveal"><h3 data-i18n="n5_t">خطوط أكتر</h3><p data-i18n="n5_d">البرنامج بيلاقي خطوط ويندوز وخطوط AutoCAD المتثبتة، فالنص بيطلع بنفس شكل اللوحة.</p></div>
+      <div class="new-item reveal"><h3 data-i18n="n6_t">Report a problem</h3><p data-i18n="n6_d">ضغطة واحدة بتعمل ملف فيه اللي محتاجينه عشان نحل مشكلتك، من غير ملفاتك.</p></div>
     </div>
   </div>
 </section>
@@ -161,33 +248,32 @@
 <section class="section alt" id="workflow">
   <div class="wrap">
     <div class="head reveal">
-      <span class="eyebrow" data-i18n="wf_eyebrow"></span>
-      <h2 data-i18n="wf_title"></h2>
-      <p class="sub" data-i18n="wf_sub"></p>
+      <span class="eyebrow" data-i18n="wf_eyebrow">طريقة الشغل</span>
+      <h2 data-i18n="wf_title">من الملف لحد الطباعة في 4 خطوات</h2>
     </div>
-    <div class="steps-row">
-      <div class="step reveal"><span class="num">1</span><h3 data-i18n="wf1_t"></h3><p data-i18n="wf1_d"></p></div>
-      <div class="step reveal"><span class="num">2</span><h3 data-i18n="wf2_t"></h3><p data-i18n="wf2_d"></p></div>
-      <div class="step reveal"><span class="num">3</span><h3 data-i18n="wf3_t"></h3><p data-i18n="wf3_d"></p></div>
-      <div class="step reveal"><span class="num">4</span><h3 data-i18n="wf4_t"></h3><p data-i18n="wf4_d"></p></div>
-    </div>
+    <ol class="steps-row">
+      <li class="step reveal"><span class="num">1</span><h3 data-i18n="wf1_t">افتح الملف</h3><p data-i18n="wf1_d">PDF أو DWG أو DXF أو صورة. الـDWG بيحتاج ODA File Converter المجاني أو AutoCAD.</p></li>
+      <li class="step reveal"><span class="num">2</span><h3 data-i18n="wf2_t">حدد السكيل</h3><p data-i18n="wf2_d">اختار سكيل الرسم والوحدة، والأبعاد بتطلع بالقيم الحقيقية.</p></li>
+      <li class="step reveal"><span class="num">3</span><h3 data-i18n="wf3_t">ارسم وعدّل</h3><p data-i18n="wf3_d">حوائط وأبواب وأبعاد وغرف ونصوص، والسناب بيلقط على كل حاجة.</p></li>
+      <li class="step reveal"><span class="num">4</span><h3 data-i18n="wf4_t">اطبع أو صدّر</h3><p data-i18n="wf4_d">Apply بيكتب التعديلات في الملف، والطباعة بمقاس الورق، أو تصدير جماعي لعدة ملفات.</p></li>
+    </ol>
   </div>
 </section>
 
 <section class="section" id="screens">
   <div class="wrap">
     <div class="head reveal">
-      <span class="eyebrow" data-i18n="screens_eyebrow"></span>
-      <h2 data-i18n="screens_title"></h2>
-      <p class="sub" data-i18n="screens_sub"></p>
+      <span class="eyebrow" data-i18n="screens_eyebrow">من داخل البرنامج</span>
+      <h2 data-i18n="screens_title">شوف البرنامج بعينك</h2>
+      <p class="sub" data-i18n="screens_sub">لقطات حقيقية من الواجهة. اضغط على أي صورة للتكبير.</p>
     </div>
     <div class="shots">
-      <figure class="reveal big" data-full="assets/screens/02-wall.png"><img src="assets/screens/02-wall.png" alt="Wall tool" loading="lazy"><figcaption data-i18n="s_wall"></figcaption></figure>
-      <figure class="reveal" data-full="assets/screens/03-dim.png"><img src="assets/screens/03-dim.png" alt="Dimensions" loading="lazy"><figcaption data-i18n="s_dim"></figcaption></figure>
-      <figure class="reveal" data-full="assets/screens/04-layers.png"><img src="assets/screens/04-layers.png" alt="Layers" loading="lazy"><figcaption data-i18n="s_layers"></figcaption></figure>
-      <figure class="reveal" data-full="assets/screens/06-gridcanvas.png"><img src="assets/screens/06-gridcanvas.png" alt="Grid canvas" loading="lazy"><figcaption data-i18n="s_grid"></figcaption></figure>
-      <figure class="reveal" data-full="assets/screens/07-sheets.png"><img src="assets/screens/07-sheets.png" alt="Sheets" loading="lazy"><figcaption data-i18n="s_sheets"></figcaption></figure>
-      <figure class="reveal" data-full="assets/screens/05-plot.png"><img src="assets/screens/05-plot.png" alt="Plot" loading="lazy"><figcaption data-i18n="s_plot"></figcaption></figure>
+      <figure class="reveal big" data-full="assets/screens/02-wall.webp"><img src="assets/screens/02-wall.webp" width="1600" height="1000" alt="Wall tool" loading="lazy"><figcaption data-i18n="s_wall">أداة الحائط وإعداداتها</figcaption></figure>
+      <figure class="reveal" data-full="assets/screens/03-dim.webp"><img src="assets/screens/03-dim.webp" width="1600" height="1000" alt="Dimensions" loading="lazy"><figcaption data-i18n="s_dim">الأبعاد</figcaption></figure>
+      <figure class="reveal" data-full="assets/screens/04-layers.webp"><img src="assets/screens/04-layers.webp" width="1600" height="1000" alt="Layers" loading="lazy"><figcaption data-i18n="s_layers">الطبقات والجروبات</figcaption></figure>
+      <figure class="reveal" data-full="assets/screens/06-gridcanvas.webp"><img src="assets/screens/06-gridcanvas.webp" width="1600" height="1000" alt="Grid canvas" loading="lazy"><figcaption>Grid Canvas</figcaption></figure>
+      <figure class="reveal" data-full="assets/screens/07-sheets.webp"><img src="assets/screens/07-sheets.webp" width="1600" height="1000" alt="Sheets" loading="lazy"><figcaption data-i18n="s_sheets">الشيتات</figcaption></figure>
+      <figure class="reveal" data-full="assets/screens/05-plot.webp"><img src="assets/screens/05-plot.webp" width="1600" height="1000" alt="Plot" loading="lazy"><figcaption data-i18n="s_plot">الطباعة</figcaption></figure>
     </div>
   </div>
 </section>
@@ -195,47 +281,46 @@
 <section class="section alt" id="pricing">
   <div class="wrap">
     <div class="head reveal">
-      <span class="eyebrow" data-i18n="pricing_eyebrow"></span>
-      <h2 data-i18n="pricing_title"></h2>
-      <p class="sub" data-i18n="pricing_sub"></p>
+      <span class="eyebrow" data-i18n="pricing_eyebrow">الأسعار</span>
+      <h2 data-i18n="pricing_title">سعر واحد، كل المميزات</h2>
+      <p class="sub" data-i18n="pricing_sub">بالدولار الأمريكي. ابدأ بالتجربة المجانية، ولما تكون جاهز اشترك.</p>
     </div>
-
     <div class="billing-wrap reveal">
-      <div class="billing" role="tablist">
-        <button type="button" class="seg on" data-billing="monthly" data-i18n="billing_monthly"></button>
-        <button type="button" class="seg" data-billing="yearly" data-i18n="billing_yearly"></button>
-        <span class="save-tag" data-i18n="save_tag"></span>
+      <div class="billing" role="group" aria-label="Billing">
+        <button type="button" class="seg on" data-billing="monthly" aria-pressed="true" data-i18n="billing_monthly">شهري</button>
+        <button type="button" class="seg" data-billing="yearly" aria-pressed="false" data-i18n="billing_yearly">سنوي</button>
+        <span class="save-tag" data-i18n="save_tag">وفّر 51$</span>
       </div>
     </div>
-
     <div class="plans">
       <article class="plan reveal">
-        <h3 data-i18n="plan_trial_t"></h3>
-        <p class="per" data-i18n="plan_trial_per"></p>
-        <div class="price"><span class="amount">0</span> <span class="cur" data-i18n="currency"></span></div>
+        <h3 data-i18n="plan_trial_t">تجربة</h3>
+        <p class="per" data-i18n="plan_trial_per">7 أيام</p>
+        <div class="price"><span class="amount">0</span> <span class="cur" data-i18n="currency">دولار</span></div>
         <ul class="checks">
-          <li data-i18n="plan_trial_1"></li>
-          <li data-i18n="plan_trial_2"></li>
-          <li data-i18n="plan_trial_3"></li>
+          <li data-i18n="plan_trial_1">كل المميزات</li>
+          <li data-i18n="plan_trial_2">من غير بطاقة ولا مفتاح</li>
+          <li data-i18n="plan_trial_3">بعدها يلزم اشتراك</li>
         </ul>
-        <a class="btn ghost full" href="https://github.com/A7medMonir7/pdfzero-licenses/releases/download/v0.1.1/PDF-Zero-Pro-Setup-0.1.1.exe" data-i18n="cta_trial"></a>
+        <a class="btn ghost full" href="https://github.com/A7medMonir7/pdfzero-licenses/releases/download/v1.0.1/PDF-Zero-Pro-Setup-1.0.1.exe" data-i18n="cta_trial">جرّب مجانًا 7 أيام</a>
       </article>
-
       <article class="plan featured reveal">
-        <span class="badge" data-i18n="plan_best"></span>
-        <h3 data-i18n="plan_pro_t"></h3>
-        <p class="per" id="planPer"></p>
-        <div class="price"><span class="amount" id="planAmount">60</span> <span class="cur" data-i18n="currency"></span></div>
+        <span class="badge" data-i18n="plan_best">الأكثر طلبًا</span>
+        <h3 data-i18n="plan_pro_t">الاشتراك الكامل</h3>
+        <p class="per" id="planPer">في الشهر</p>
+        <div class="price"><span class="amount" id="planAmount">15</span> <span class="cur" data-i18n="currency">دولار</span></div>
         <p class="save" id="saveNote"></p>
+        <p class="offer" data-i18n="plan_offer">عرض الإطلاق: 99$ للسنة الأولى لأول 50 مشترك</p>
         <ul class="checks">
-          <li data-i18n="plan_pro_1"></li>
-          <li data-i18n="plan_pro_2"></li>
-          <li data-i18n="plan_pro_3"></li>
-          <li data-i18n="plan_pro_4"></li>
+          <li data-i18n="plan_pro_1">كل المميزات من غير حدود</li>
+          <li data-i18n="plan_pro_2">تحديثات مجانية طول الاشتراك</li>
+          <li data-i18n="plan_pro_3">بيشتغل على جهازين (مكتب ولابتوب)</li>
+          <li data-i18n="plan_pro_4">دعم بالإيميل والواتساب</li>
         </ul>
-        <a class="btn primary full" href="#contact" data-i18n="cta_buy"></a>
+        <a class="btn primary full" href="#contact" data-i18n="cta_buy">اشترك الآن</a>
       </article>
     </div>
+    <p class="sub plans-note reveal" data-i18n="plan_egypt">في مصر؟ كلّمنا على واتساب لسعر بالجنيه.</p>
   </div>
 </section>
 
@@ -243,51 +328,52 @@
   <div class="wrap">
     <div class="cta-band reveal">
       <div>
-        <h2 data-i18n="download_title"></h2>
-        <p data-i18n="download_sub"></p>
+        <h2 data-i18n="download_title">جاهز تبدأ؟</h2>
+        <p data-i18n="download_sub">الإصدار 1.0.1 · ويندوز 10 و11 (64 بت) · حوالي 300 MB</p>
       </div>
       <div class="cta-actions">
-        <a class="btn primary" href="https://github.com/A7medMonir7/pdfzero-licenses/releases/download/v0.1.1/PDF-Zero-Pro-Setup-0.1.1.exe" data-i18n="download_btn"></a>
-        <a class="btn ghost" href="assets/manual/PDF-Zero-Pro-User-Manual.pdf" data-i18n="manual_btn"></a>
+        <a class="btn primary" href="https://github.com/A7medMonir7/pdfzero-licenses/releases/download/v1.0.1/PDF-Zero-Pro-Setup-1.0.1.exe" data-i18n="download_btn">حمّل التجربة المجانية</a>
+        <a class="btn ghost" href="assets/manual/PDF-Zero-Pro-User-Manual.pdf" data-i18n="manual_btn">المانوال (PDF)</a>
       </div>
     </div>
-    <div class="steps-row small-steps">
-      <div class="step reveal"><span class="num">1</span><p data-i18n="dl_step1"></p></div>
-      <div class="step reveal"><span class="num">2</span><p data-i18n="dl_step2"></p></div>
-      <div class="step reveal"><span class="num">3</span><p data-i18n="dl_step3"></p></div>
-    </div>
+    <ol class="steps-row small-steps">
+      <li class="step reveal"><span class="num">1</span><p data-i18n="dl_step1">ثبّت البرنامج. لو ويندوز طلّع شاشة زرقا، اختار More info ثم Run anyway.</p></li>
+      <li class="step reveal"><span class="num">2</span><p data-i18n="dl_step2">التجربة 7 أيام من أول تشغيل، وبعدها تظهر نافذة التفعيل وفيها الـDevice ID.</p></li>
+      <li class="step reveal"><span class="num">3</span><p data-i18n="dl_step3">ابعتلنا الـDevice ID واستلم مفتاح التفعيل.</p></li>
+    </ol>
   </div>
 </section>
 
 <section class="section alt" id="faq">
   <div class="wrap narrow">
     <div class="head reveal">
-      <span class="eyebrow" data-i18n="faq_eyebrow"></span>
-      <h2 data-i18n="faq_title"></h2>
+      <span class="eyebrow" data-i18n="faq_eyebrow">الأسئلة الشائعة</span>
+      <h2 data-i18n="faq_title">عندك سؤال؟</h2>
     </div>
-    <details class="reveal"><summary data-i18n="faq1_q"></summary><p data-i18n="faq1_a"></p></details>
-    <details class="reveal"><summary data-i18n="faq2_q"></summary><p data-i18n="faq2_a"></p></details>
-    <details class="reveal"><summary data-i18n="faq3_q"></summary><p data-i18n="faq3_a"></p></details>
-    <details class="reveal"><summary data-i18n="faq4_q"></summary><p data-i18n="faq4_a"></p></details>
-    <details class="reveal"><summary data-i18n="faq5_q"></summary><p data-i18n="faq5_a"></p></details>
+    <details class="reveal"><summary data-i18n="faq1_q">البرنامج بيشتغل أوفلاين؟</summary><p data-i18n="faq1_a">أيوه. ملفاتك بتتفتح وتتحفظ على جهازك بس، والنت للتحديثات وفحص الترخيص.</p></details>
+    <details class="reveal"><summary data-i18n="faq2_q">بيفتح ملفات DWG؟</summary><p data-i18n="faq2_a">أيوه. محتاج ODA File Converter (مجاني) أو AutoCAD على الجهاز، والبرنامج بيدلّك على اللينك لو مش موجود. ملفات DXF بتتفتح على طول.</p></details>
+    <details class="reveal"><summary data-i18n="faq3_q">لو البرنامج قفل فجأة، شغلي هيضيع؟</summary><p data-i18n="faq3_a">لأ. كل دقيقتين بيتعمل نسخة من الشغل اللي ماتحفظش، وأول ما تفتح البرنامج بيعرض عليك ترجّعها. ملفك الأصلي ما بيتلمسش غير لما تحفظ.</p></details>
+    <details class="reveal"><summary data-i18n="faq4_q">البرنامج بيشتغل على أكتر من جهاز؟</summary><p data-i18n="faq4_a">أيوه، الاشتراك بيشتغل على جهازين (مثلًا مكتب ولابتوب). ابعتلنا كود الجهازين من شاشة التفعيل وهنبعتلك مفتاح لكل جهاز.</p></details>
+    <details class="reveal"><summary data-i18n="faq5_q">إيه اللي بيحصل لو الاشتراك خلص؟</summary><p data-i18n="faq5_a">البرنامج بيتقفل لحد ما تجدد، وملفاتك محفوظة زي ما هي. التجديد بيطلّعلك مفتاح جديد.</p></details>
+    <details class="reveal"><summary data-i18n="faq7_q">أقدر أخليه البرنامج اللي بيفتح ملفات PDF على طول؟</summary><p data-i18n="faq7_a">أيوه. من Help اختار Set as default app، وويندوز هيفتح صفحة البرامج الأساسية تختار منها PDF Zero Pro للـPDF والصور والـDWG. أو كليك يمين على الملف، ثم Open with، ثم Choose another app، واختار PDF Zero Pro وAlways.</p></details>
+    <details class="reveal"><summary data-i18n="faq6_q">ويندوز بيقول "Windows protected your PC"، أعمل إيه؟</summary><p data-i18n="faq6_a">ده بيظهر مع البرامج الجديدة. اضغط More info ثم Run anyway، والتسطيب هيكمل عادي.</p></details>
   </div>
 </section>
 
-
-
-<section class="section alt" id="contact">
+<section class="section" id="contact">
   <div class="wrap center">
     <div class="reveal">
-      <h2 data-i18n="contact_title"></h2>
-      <p class="sub" data-i18n="contact_sub"></p>
+      <h2 data-i18n="contact_title">محتاج تتواصل معانا؟</h2>
+      <p class="sub" data-i18n="contact_sub">للاشتراك أو الاستفسار أو طلب مفتاح التفعيل.</p>
       <div class="cta center-cta">
-        <a class="btn primary whatsapp" href="https://wa.me/966570791502?text=PDF%20Zero%20Pro%20subscription" target="_blank" rel="noopener" data-i18n="contact_faq"></a>
-        <a class="btn ghost" href="mailto:a7medmonir2022@gmail.com?subject=PDF%20Zero%20Pro" data-i18n="contact_email"></a>
+        <a class="btn primary whatsapp" href="https://wa.me/966570791502?text=PDF%20Zero%20Pro" target="_blank" rel="noopener" data-i18n="contact_wa">واتساب</a>
+        <a class="btn ghost" href="mailto:a7medmonir2022@gmail.com?subject=PDF%20Zero%20Pro" data-i18n="contact_email">ابعت إيميل</a>
       </div>
       <p class="small">a7medmonir2022@gmail.com</p>
     </div>
   </div>
 </section>
+</main>
 
 <footer class="footer">
   <div class="wrap foot-inner">
@@ -296,30 +382,27 @@
         <svg class="logo" viewBox="0 0 24 24" aria-hidden="true"><rect x="3" y="3" width="18" height="18" rx="4" fill="none" stroke="currentColor" stroke-width="2"/><path d="M7 16 L11 8 L15 14 L17 11" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/></svg>
         <span>PDF ZERO PRO</span>
       </a>
-      <p class="small" data-i18n="footer_tag"></p>
+      <p class="small" data-i18n="footer_tag">برنامج رسم تنفيذي على ملفات PDF وDWG، للمهندسين والمكاتب الفنية.</p>
     </div>
     <div class="foot-links">
-      <a href="#features" data-i18n="nav_features"></a>
-      <a href="#pricing" data-i18n="nav_pricing"></a>
-      <a href="#download" data-i18n="nav_download"></a>
-      <a href="#faq" data-i18n="nav_faq"></a>
+      <a href="#features" data-i18n="nav_features">المميزات</a>
+      <a href="#pricing" data-i18n="nav_pricing">الأسعار</a>
+      <a href="#download" data-i18n="nav_download">التحميل</a>
+      <a href="#faq" data-i18n="nav_faq">الأسئلة</a>
+      <a href="privacy.html" data-i18n="nav_privacy">الخصوصية</a>
     </div>
   </div>
   <div class="wrap foot-bottom">
     <span>© 2026 PDF Zero Pro</span>
-    <span data-i18n="footer_note"></span>
+    <span data-i18n="footer_note">الأسعار بالدولار الأمريكي.</span>
   </div>
 </footer>
 
-<div class="lightbox" id="lightbox" hidden>
+<div class="lightbox" id="lightbox" hidden role="dialog" aria-modal="true">
   <button type="button" class="lb-close" aria-label="Close">×</button>
   <img alt="">
 </div>
 
-<script src="app.js"></script>
+<script src="app.js?v=1.0.3"></script>
 </body>
 </html>
-
-
-
-
